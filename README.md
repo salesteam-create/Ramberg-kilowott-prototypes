@@ -41,6 +41,8 @@ A clickable, multi-page prototype of a new ramberg.no, made as a presales pitch.
 
 - Photos load directly from ramberg.no, so they need an internet connection.
 - Delivery times, tracking events, portal figures, fit-check thresholds and service notices are sample data and are labelled as such on the page.
-- Typeface: Schibsted Grotesk (SIL Open Font License), self-hosted in `assets/fonts`.
+- Design system follows the Galvoria logistics template (rounded photo hero, pill navigation, diamond eyebrows, dark service columns, dotted map, stepped process, plan cards, proof wall, news cards, giant wordmark footer), recoloured in Ramberg red.
+- Typefaces: Stack Sans Text for headings and Sarabun for body text, as in the reference (both SIL Open Font License), self-hosted in `assets/fonts`.
+- Signature motion: a scroll-driven diagonal wipe from light to dark with a top-down Ramberg truck, standing in for the template's aeroplane.
 - Brand red `#A90533` is taken from the current ramberg.no.
 - Motion respects `prefers-reduced-motion`.

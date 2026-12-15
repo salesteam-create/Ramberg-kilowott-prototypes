@@ -47,13 +47,13 @@
   const header = `
 <a class="skip" href="#main" data-en="Skip to content">Hopp til innhold</a>
 <header class="header" id="top">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><img src="${IMG}2024/04/logo-reg.png" alt="Ramberg" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'R'}))"></a>
+  <div class="wrap-wide">
+    <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><img src="${IMG}2024/04/logo-reg.png" alt="Ramberg" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'Ramberg'}))"></a>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
     </nav>
     <div class="head-actions">
-      <a class="track-link" href="sporing.html"><svg><use href="#i-search"/></svg><span data-en="Track">Sporing</span></a>
+      <a class="track-link" href="sporing.html" title="Sporing"><svg><use href="#i-search"/></svg><span data-en="Track">Sporing</span></a>
       <div class="lang" role="group" aria-label="Språk / Language">
         <button type="button" data-lang="no" aria-pressed="true">NO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -70,36 +70,41 @@
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <h3 class="h3" style="font-weight:500;max-width:22ch" data-en="Get service notices for your region by email">Få driftsmeldinger for din region på e-post</h3>
-        <form class="subscribe" onsubmit="event.preventDefault();this.innerHTML='<span style=&quot;padding:12px 16px;color:#1D1C1F;font-weight:600&quot;>Takk! Du får varsler fra neste melding.</span>'">
+        <h3 data-en="Get service notices for your region">Få driftsmeldinger for din region</h3>
+        <form class="subscribe" onsubmit="event.preventDefault();this.innerHTML='<span style=&quot;padding:10px 14px;color:#191919;font-weight:600;font-size:14px&quot;>'+t('Takk! Du får neste melding.','Thank you! You will get the next notice.')+'</span>'">
           <label class="sr-only" for="f-mail">E-post</label>
-          <input id="f-mail" type="email" required placeholder="Din e-postadresse" data-en-ph="Your email address">
-          <button class="btn btn--plain" type="submit" data-en="Subscribe">Abonner</button>
+          <input id="f-mail" type="email" required placeholder="Din e-postadresse" data-en-ph="Enter your email">
+          <button class="btn" type="submit" data-en="Subscribe">Abonner</button>
         </form>
-        <p class="small" style="margin-top:22px">B.H. Ramberg AS. Orhusveien 1, 3070 Sande<br><span data-en="Customer service">Kundeservice</span> 32 26 74 00. kundeservice@ramberg.no</p>
       </div>
       <div><h4 data-en="Customers">Kunder</h4><ul>
         <li><a href="vareeiere.html" data-en="Shippers">Vareeiere</a></li>
-        <li><a href="speditorer.html" data-en="Forwarders and carriers">Speditører og transportører</a></li>
-        <li><a href="nettbutikk.html" data-en="E-commerce and 3PL">Nettbutikk og 3PL</a></li>
+        <li><a href="speditorer.html" data-en="Forwarders">Speditører</a></li>
+        <li><a href="nettbutikk.html" data-en="E-commerce">Nettbutikk</a></li>
         <li><a href="bli-kunde.html" data-en="Become a customer">Bli kunde</a></li>
       </ul></div>
       <div><h4 data-en="Tools">Verktøy</h4><ul>
-        <li><a href="sporing.html" data-en="Track a shipment">Spor sending</a></li>
-        <li><a href="leveringstid.html" data-en="Delivery time checker">Sjekk leveringstid</a></li>
-        <li><a href="https://portal.ramberg.no/" data-en="Customer portal">Kundeportalen</a></li>
+        <li><a href="sporing.html" data-en="Tracking">Sporing</a></li>
+        <li><a href="leveringstid.html" data-en="Delivery times">Leveringstid</a></li>
+        <li><a href="https://portal.ramberg.no/" data-en="Customer portal">Kundeportal</a></li>
         <li><a href="driftsmeldinger.html" data-en="Service notices">Driftsmeldinger</a></li>
       </ul></div>
       <div><h4 data-en="Company">Selskapet</h4><ul>
-        <li><a href="partner.html" data-en="Drive for Ramberg">Kjør for Ramberg</a></li>
-        <li><a href="partner.html#jobb" data-en="Jobs and apprenticeships">Jobb og lærlingplass</a></li>
+        <li><a href="partner.html" data-en="Drive for us">Kjør for oss</a></li>
+        <li><a href="partner.html#jobb" data-en="Jobs">Jobb</a></li>
         <li><a href="index.html#baerekraft" data-en="Sustainability">Bærekraft</a></li>
+        <li><a href="index.html#aktuelt" data-en="News">Aktuelt</a></li>
+      </ul></div>
+      <div><h4 data-en="Contact">Kontakt</h4><ul>
+        <li>32 26 74 00</li>
+        <li>kundeservice@ramberg.no</li>
+        <li>Orhusveien 1, Sande</li>
         <li><a href="https://www.linkedin.com/company/bh.ramberg-transport-as">LinkedIn</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span data-en="All assignments under NSAB 2015. ISO 9001:2015 certified. Miljøfyrtårn.">Alle oppdrag etter NSAB 2015. ISO 9001:2015-sertifisert. Miljøfyrtårn.</span>
-      <span data-en="Prototype by Kilowott, December 2026">Prototype av Kilowott, desember 2026</span>
+      <span data-en="All assignments under <b>NSAB 2015</b>">Alle oppdrag etter <b>NSAB 2015</b></span>
+      <span data-en="Prototype by <b>Kilowott</b>">Prototype av <b>Kilowott</b></span>
     </div>
   </div>
   <div class="wordmark" aria-hidden="true">Ramberg</div>
@@ -107,7 +112,7 @@
   document.body.insertAdjacentHTML('beforeend', footer);
 
   /* Image fallback: mark the frame so a missing photo reads as intentional */
-  const markImg = img => { const box = img.closest('.hero-card,.photo,.img,.proof-photo,.cta-band,.proc-photo') || img.parentElement; box.classList.add('noimg'); };
+  const markImg = img => { const box = img.closest('.hero-card,.photo,.img,.im,.thumb,.proof-photo,.cta-band,.ctabox,.proc-photo') || img.parentElement; box.classList.add('noimg'); };
   document.querySelectorAll('main img').forEach(img=>{ if(img.complete && img.naturalWidth===0 && img.src) markImg(img); img.addEventListener('error',()=>markImg(img)); img.addEventListener('load',()=>{ const b=img.closest('.noimg'); if(b) b.classList.remove('noimg'); }); });
 
   /* sticky header shadow */
@@ -146,7 +151,7 @@
   const io = !rm && 'IntersectionObserver' in window ? new IntersectionObserver(es=>{
     es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   },{threshold:.12}) : null;
-  document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+  document.querySelectorAll('.reveal,.stagger').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
 
   /* ---------- Count-up for proof figures ---------- */
   const fmt = n => n.toLocaleString('nb-NO');
