@@ -479,3 +479,8 @@ main>section.sec:last-child{padding-bottom:0}
   #line{overflow-x:auto;-webkit-overflow-scrolling:touch}
   #line .line-svg{min-width:760px}
 }
+/* Photo fallback when ramberg.no images cannot load (offline, sandboxed previews) */
+.noimg{background:linear-gradient(135deg,#3b3a3f,#1D1C1F 55%,#4a0a1e)!important;position:relative}
+.noimg::before{content:"Foto: ramberg.no";position:absolute;left:16px;bottom:14px;font-size:12px;color:rgba(255,255,255,.55);z-index:3}
+.noimg>img{visibility:hidden}
+.hero-card.noimg::before{left:auto;right:24px;top:20px;bottom:auto}

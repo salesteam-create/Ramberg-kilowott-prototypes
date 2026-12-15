@@ -106,6 +106,10 @@
 </footer>`;
   document.body.insertAdjacentHTML('beforeend', footer);
 
+  /* Image fallback: mark the frame so a missing photo reads as intentional */
+  const markImg = img => { const box = img.closest('.hero-card,.photo,.img,.proof-photo,.cta-band,.proc-photo') || img.parentElement; box.classList.add('noimg'); };
+  document.querySelectorAll('main img').forEach(img=>{ if(img.complete && img.naturalWidth===0 && img.src) markImg(img); img.addEventListener('error',()=>markImg(img)); img.addEventListener('load',()=>{ const b=img.closest('.noimg'); if(b) b.classList.remove('noimg'); }); });
+
   /* sticky header shadow */
   const hdr = document.querySelector('.header');
   const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 12);
