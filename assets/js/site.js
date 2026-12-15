@@ -1,0 +1,252 @@
+/* Ramberg prototype, shared behaviour. Kilowott 2026. */
+(function(){
+  const IMG = 'https://www.ramberg.no/wp-content/uploads/';
+  window.RIMG = IMG;
+
+  /* ---------- Icon sprite ---------- */
+  const sprite = `
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17.5" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="m3 11 4-4 5 2 5-2 4 4-7 7-2-2-2 2-7-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 9-3 3 2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V10l6 3V10l6 3V6h6v14H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h12M9 20l-2 2m8-2 2 2M9 13h.01M15 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4m8-4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.7C5 9.5 10 7 10 3c3 2 7 5.5 7 11.3 0 3.9-2 6.7-5 6.7Zm0 0c-1.7 0-3-1.3-3-3 0-2 2-3 2-5 1.5 1 4 2.6 4 5 0 1.7-1.3 3-3 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 6h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>`;
+  document.body.insertAdjacentHTML('afterbegin', sprite);
+
+  /* ---------- Header + footer ---------- */
+  const page = document.body.dataset.page || '';
+  const navItems = [
+    ['vareeiere.html','Vareeiere','Shippers','shippers'],
+    ['speditorer.html','Speditører','Forwarders','forwarders'],
+    ['nettbutikk.html','Nettbutikk og 3PL','E-commerce and 3PL','ecom'],
+    ['leveringstid.html','Leveringstid','Delivery times','lead'],
+    ['driftsmeldinger.html','Driftsmeldinger','Service notices','notices'],
+  ];
+  const header = `
+<a class="skip" href="#main" data-en="Skip to content">Hopp til innhold</a>
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><img src="${IMG}2024/04/logo-reg.png" alt="Ramberg" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'R'}))"></a>
+    <nav class="nav" id="nav" aria-label="Hovedmeny">
+      ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
+    </nav>
+    <div class="head-actions">
+      <a class="track-link" href="sporing.html"><svg><use href="#i-search"/></svg><span data-en="Track">Sporing</span></a>
+      <div class="lang" role="group" aria-label="Språk / Language">
+        <button type="button" data-lang="no" aria-pressed="true">NO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="bli-kunde.html"><span data-en="Become a customer">Bli kunde</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Meny"><span></span><span></span></button>
+    </div>
+  </div>
+</header>`;
+  document.body.insertAdjacentHTML('afterbegin', header);
+
+  const footer = `
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h3 class="h3" style="font-weight:500;max-width:22ch" data-en="Get service notices for your region by email">Få driftsmeldinger for din region på e-post</h3>
+        <form class="subscribe" onsubmit="event.preventDefault();this.innerHTML='<span style=&quot;padding:12px 16px;color:#1D1C1F;font-weight:600&quot;>Takk! Du får varsler fra neste melding.</span>'">
+          <label class="sr-only" for="f-mail">E-post</label>
+          <input id="f-mail" type="email" required placeholder="Din e-postadresse" data-en-ph="Your email address">
+          <button class="btn btn--plain" type="submit" data-en="Subscribe">Abonner</button>
+        </form>
+        <p class="small" style="margin-top:22px">B.H. Ramberg AS. Orhusveien 1, 3070 Sande<br><span data-en="Customer service">Kundeservice</span> 32 26 74 00. kundeservice@ramberg.no</p>
+      </div>
+      <div><h4 data-en="Customers">Kunder</h4><ul>
+        <li><a href="vareeiere.html" data-en="Shippers">Vareeiere</a></li>
+        <li><a href="speditorer.html" data-en="Forwarders and carriers">Speditører og transportører</a></li>
+        <li><a href="nettbutikk.html" data-en="E-commerce and 3PL">Nettbutikk og 3PL</a></li>
+        <li><a href="bli-kunde.html" data-en="Become a customer">Bli kunde</a></li>
+      </ul></div>
+      <div><h4 data-en="Tools">Verktøy</h4><ul>
+        <li><a href="sporing.html" data-en="Track a shipment">Spor sending</a></li>
+        <li><a href="leveringstid.html" data-en="Delivery time checker">Sjekk leveringstid</a></li>
+        <li><a href="https://portal.ramberg.no/" data-en="Customer portal">Kundeportalen</a></li>
+        <li><a href="driftsmeldinger.html" data-en="Service notices">Driftsmeldinger</a></li>
+      </ul></div>
+      <div><h4 data-en="Company">Selskapet</h4><ul>
+        <li><a href="partner.html" data-en="Drive for Ramberg">Kjør for Ramberg</a></li>
+        <li><a href="partner.html#jobb" data-en="Jobs and apprenticeships">Jobb og lærlingplass</a></li>
+        <li><a href="index.html#baerekraft" data-en="Sustainability">Bærekraft</a></li>
+        <li><a href="https://www.linkedin.com/company/bh.ramberg-transport-as">LinkedIn</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="All assignments under NSAB 2015. ISO 9001:2015 certified. Miljøfyrtårn.">Alle oppdrag etter NSAB 2015. ISO 9001:2015-sertifisert. Miljøfyrtårn.</span>
+      <span data-en="Prototype by Kilowott, December 2026">Prototype av Kilowott, desember 2026</span>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">Ramberg</div>
+</footer>`;
+  document.body.insertAdjacentHTML('beforeend', footer);
+
+  /* sticky header shadow */
+  const hdr = document.querySelector('.header');
+  const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 12);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* mobile menu */
+  const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
+  /* ---------- Language toggle ---------- */
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+  function setLang(l){
+    document.documentElement.lang = l === 'en' ? 'en' : 'nb';
+    document.querySelectorAll('[data-en]').forEach(el=>{
+      if(!el.dataset.no) el.dataset.no = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.no;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el=>{
+      if(!el.dataset.noPh) el.dataset.noPh = el.placeholder;
+      el.placeholder = l === 'en' ? el.dataset.enPh : el.dataset.noPh;
+    });
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang === l));
+    window.LANG = l; store('rb-lang', l);
+    document.dispatchEvent(new CustomEvent('langchange', {detail:l}));
+  }
+  window.t = (no, en) => (window.LANG === 'en' ? en : no);
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  window.LANG = 'no';
+  const saved = store('rb-lang') || (new URLSearchParams(location.search).get('lang'));
+  if (saved === 'en') setLang('en');
+
+  /* ---------- Reveal on scroll (section groups only) ---------- */
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = !rm && 'IntersectionObserver' in window ? new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+
+  /* ---------- Count-up for proof figures ---------- */
+  const fmt = n => n.toLocaleString('nb-NO');
+  const cio = !rm && 'IntersectionObserver' in window ? new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now(), d = 1400;
+      const tick = now => { const p = Math.min(1,(now-t0)/d), v = Math.round(end*(1-Math.pow(1-p,3))); el.textContent = fmt(v); if(p<1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  },{threshold:.6}) : null;
+  document.querySelectorAll('[data-count]').forEach(el=>{ if(cio){ el.textContent='0'; cio.observe(el);} else el.textContent = fmt(+el.dataset.count); });
+})();
+
+/* ================= Delivery-time checker (shared by home + leveringstid) =================
+   DEMO DATA. Regions keyed by the first two postcode digits. Day counts are indicative
+   for groupage from Eastern Norway hubs; rail lead times follow ramberg.no/containertransport.
+   Real values should come from Ramberg's route plans via the portal API. */
+window.RB_REGIONS = [
+  {id:'ost',  no:'Oslo og Østlandet', en:'Oslo and Eastern Norway', from:0,  to:29, days:1, rail:false, stop:4},
+  {id:'drm',  no:'Buskerud, Vestfold og Telemark', en:'Buskerud, Vestfold and Telemark', from:30, to:39, days:1, rail:false, stop:3},
+  {id:'sor',  no:'Agder', en:'Agder', from:45, to:49, days:1, rail:true, stop:0, railNote:'Kristiansand'},
+  {id:'rog',  no:'Rogaland', en:'Rogaland', from:40, to:44, days:1, rail:true, stop:1, railNote:'Stavanger'},
+  {id:'vest', no:'Vestland', en:'Vestland', from:50, to:59, days:1, rail:true, stop:2, railNote:'Bergen'},
+  {id:'more', no:'Møre og Romsdal', en:'Møre og Romsdal', from:60, to:69, days:2, rail:true, stop:5, railNote:'Åndalsnes'},
+  {id:'trd',  no:'Trøndelag', en:'Trøndelag', from:70, to:79, days:1, rail:true, stop:6, railNote:'Trondheim'},
+  {id:'nord', no:'Nordland', en:'Nordland', from:80, to:89, days:3, rail:true, stop:7, railNote:'Mo i Rana, Fauske, Bodø'},
+  {id:'troms',no:'Troms', en:'Troms', from:90, to:94, days:3, rail:true, stop:8, railNote:'Narvik'},
+  {id:'fin',  no:'Finnmark', en:'Finnmark', from:95, to:99, days:4, rail:false, stop:9},
+];
+window.RB_STOPS = [
+  {n:'Arendal', term:false},{n:'Stavanger', term:true},{n:'Bergen', term:true},{n:'Sande', term:true},{n:'Langhus', term:true},
+  {n:'Ålesund', term:false},{n:'Trondheim', term:true},{n:'Bodø', term:false},{n:'Tromsø', term:false},{n:'Tana', term:false}
+];
+window.rbRegion = pc => { const p = parseInt(String(pc).slice(0,2),10); return RB_REGIONS.find(r=>p>=r.from&&p<=r.to); };
+window.rbEstimate = (a,b) => {
+  const A = rbRegion(a), B = rbRegion(b); if(!A||!B) return null;
+  const east = r => r.id==='ost'||r.id==='drm';
+  let days;
+  if (A.id===B.id) days = 1;
+  else if (east(A)) days = B.days;
+  else if (east(B)) days = A.days;
+  else days = Math.max(A.days,B.days) + 1;
+  const railLeg = east(A) ? B : east(B) ? A : null;
+  return {A,B,days,rail: !!(railLeg && railLeg.rail), railNote: railLeg && railLeg.railNote};
+};
+
+/* Build the Norway line SVG into a container. Returns an api to highlight a route. */
+window.rbLine = function(el){
+  const W = 1000, H = 250, x0 = 40, x1 = 960, y = 120, n = RB_STOPS.length;
+  const xs = RB_STOPS.map((s,i)=> x0 + (x1-x0)*i/(n-1));
+  let html = `<svg class="line-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rambergs nettverk fra sør til nord">
+    <line class="track" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>
+    <path class="rail" d="M${x0} ${y+34} H${x1}"/>
+    <path class="hl" d="M${x0} ${y} H${x0}"/>`;
+  RB_STOPS.forEach((s,i)=>{
+    const up = i%2===0;
+    html += `<g class="stop ${s.term?'term':''}" data-i="${i}">
+      <line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="${up?y-34:y+34}" stroke="#4a494e" stroke-width="1"/>
+      <circle cx="${xs[i]}" cy="${y}" r="${s.term?9:6}" fill="${s.term?'#A90533':'#1D1C1F'}" stroke="${s.term?'#A90533':'#8f8d93'}" stroke-width="2"/>
+      <text x="${xs[i]}" y="${up?y-46:y+62}" text-anchor="middle">${s.n}</text>
+    </g>`;
+  });
+  html += `<text x="${x0}" y="${H-6}" fill="#6b696e" font-size="16" font-family="Schibsted Grotesk,sans-serif">Sør</text><text x="${x1}" y="${H-6}" text-anchor="end" fill="#6b696e" font-size="16" font-family="Schibsted Grotesk,sans-serif">Nord</text></svg>`;
+  el.innerHTML = html;
+  const hl = el.querySelector('.hl'), rail = el.querySelector('.rail');
+  return {
+    show(iA,iB,isRail){
+      const a = Math.min(iA,iB), b = Math.max(iA,iB);
+      const d = `M${xs[a]} ${y} H${xs[b]}`; hl.setAttribute('d', d);
+      const len = Math.max(1, xs[b]-xs[a]);
+      hl.style.transition='none'; hl.style.strokeDasharray = len; hl.style.strokeDashoffset = len;
+      hl.getBoundingClientRect(); hl.style.transition=''; hl.style.strokeDashoffset = 0;
+      rail.setAttribute('d', `M${xs[a]} ${y+34} H${xs[b]}`); rail.classList.toggle('show', !!isRail && a!==b);
+      el.querySelectorAll('.stop').forEach(g=>{ const i=+g.dataset.i; const on = i===a||i===b; g.classList.toggle('on',on); g.querySelector('circle').setAttribute('r', on?12:(RB_STOPS[i].term?9:6)); if(on) g.querySelector('circle').setAttribute('fill','#fff'); else g.querySelector('circle').setAttribute('fill', RB_STOPS[i].term?'#A90533':'#1D1C1F'); });
+    }
+  };
+};
+
+window.rbChecker = function(root){
+  const f = root.querySelector('[name=from]'), to = root.querySelector('[name=to]'), out = root.querySelector('.result'), err = root.querySelector('.err');
+  const lineEl = document.querySelector(root.dataset.line || '#line'); const line = lineEl ? rbLine(lineEl) : null;
+  function render(){
+    err.textContent = '';
+    const a = f.value.trim(), b = to.value.trim();
+    if(!/^\d{4}$/.test(a) || !/^\d{4}$/.test(b)){
+      if(a||b) err.textContent = t('Skriv inn to gyldige postnumre med fire siffer.','Enter two valid four-digit postcodes.');
+      out.classList.remove('has'); out.innerHTML = `<p class="empty">${t('Skriv inn fra- og til-postnummer for å se forventet fremføringstid.','Enter a from and to postcode to see the expected transit time.')}</p>`; return;
+    }
+    const r = rbEstimate(a,b);
+    if(!r){ err.textContent = t('Vi fant ikke det postnummeret. Sjekk sifrene og prøv igjen.','We could not find that postcode. Check the digits and try again.'); return; }
+    const L = window.LANG==='en'?'en':'no';
+    const dayWord = r.days===1 ? t('virkedag','working day') : t('virkedager','working days');
+    out.classList.add('has');
+    out.innerHTML = `<div class="days">${r.days}<small>${dayWord}</small></div>
+      <div class="route">${r.A[L]} <svg style="width:14px;height:14px;vertical-align:-2px"><use href="#i-right"/></svg> ${r.B[L]}</div>
+      <div class="pills"><span class="pill"><svg><use href="#i-truck"/></svg>${t('Stykkgods på fast rute','Groupage on fixed route')}</span>
+      ${r.rail?`<span class="pill rail"><svg><use href="#i-rail"/></svg>${t('Jernbane mulig via ','Rail possible via ')}${r.railNote}</span>`:''}
+      <span class="pill">${t('Sporing på kollinivå','Parcel-level tracking')}</span></div>`;
+    if(line) line.show(r.A.stop, r.B.stop, r.rail);
+  }
+  [f,to].forEach(i=>{ i.addEventListener('input', ()=>{ i.value = i.value.replace(/\D/g,'').slice(0,4); if(f.value.length===4 && to.value.length===4) render(); }); });
+  root.querySelector('form').addEventListener('submit', e=>{ e.preventDefault(); render(); });
+  const sw = root.querySelector('.swap'); if(sw) sw.addEventListener('click', ()=>{ [f.value,to.value]=[to.value,f.value]; render(); });
+  document.addEventListener('langchange', render);
+  render();
+};

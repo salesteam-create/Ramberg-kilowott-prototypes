@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bli kunde | Ramberg</title>
+<meta name="description" content="Fem korte spørsmål, så svarer riktig kundeansvarlig innen 24 timer.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="customer">
+<main id="main">
+<section class="page-hero" style="padding-bottom:28px">
+  <div class="wrap">
+    <span class="kicker" data-en="Become a customer">Bli kunde</span>
+    <h1 class="display" style="font-size:clamp(44px,7vw,96px)" data-en="Two minutes.<br>The right person.">To minutter.<br>Riktig person.</h1>
+    <p class="lead" style="margin-top:20px" data-en="Answer five short questions. We route your enquiry to the account manager who knows your goods and regions, and they reply within 24 hours.">Svar på fem korte spørsmål. Vi sender henvendelsen til kundeansvarlig som kan godset og regionene dine, og du får svar innen 24 timer.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="wiz">
+      <aside class="wiz-side">
+        <h2 class="h3" data-en="Your enquiry">Din henvendelse</h2>
+        <ol id="wiz-list">
+          <li class="cur"><span class="n">1</span><span data-en="Services">Tjenester</span></li>
+          <li><span class="n">2</span><span data-en="Goods type">Godstype</span></li>
+          <li><span class="n">3</span><span data-en="Volume">Volum</span></li>
+          <li><span class="n">4</span><span data-en="Regions">Områder</span></li>
+          <li><span class="n">5</span><span data-en="Systems">Systemer</span></li>
+          <li><span class="n">6</span><span data-en="Contact">Kontakt</span></li>
+        </ol>
+        <p class="small" style="margin-top:28px;color:#8f8d93" data-en="Already a customer? Contact lists are in the customer portal.">Allerede kunde? Kontaktlister finner du i Kundeportalen.</p>
+      </aside>
+
+      <form class="wiz-main" id="wiz" novalidate>
+        <div class="progress" aria-hidden="true"><i></i></div>
+
+        <fieldset class="wiz-step active" data-step="1" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Tjenester</legend>
+          <h2 data-en="What do you need help with?">Hva trenger dere hjelp med?</h2>
+          <p class="lead" data-en="Choose all that apply.">Velg alt som passer.</p>
+          <div class="opts big">
+            <label class="opt"><input type="checkbox" name="svc" value="Stykkgods"><span><span data-en="Part-load freight<small>Up to 2,000 kg</small>">Stykkgods<small>Opptil 2 000 kg</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Partigods"><span><span data-en="Full and part loads<small>Over 5 pallets</small>">Partigods<small>Over 5 paller</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Cross-docking"><span><span data-en="Cross-docking<small>Consolidate suppliers</small>">Cross-docking<small>Samle leverandører</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="3PL"><span><span data-en="Warehouse and 3PL<small>Stock, pick, pack</small>">Lager og 3PL<small>Lager, plukk, pakk</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Nettbutikk"><span><span data-en="Online store<small>B2C delivery and returns</small>">Nettbutikk<small>B2C-levering og retur</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Container"><span><span data-en="Containers<small>Road, rail and sea</small>">Container<small>Bil, bane og båt</small></span></span></label>
+            <label class="opt"><input type="checkbox" name="svc" value="Speditør"><span><span data-en="Forwarder network<small>Domestic leg for forwarders</small>">Speditørnettverk<small>Innenlandsledd for speditører</small></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz-step" data-step="2" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Godstype</legend>
+          <h2 data-en="What kind of goods?">Hva slags gods?</h2>
+          <p class="lead" data-en="Special goods go to colleagues with the right certificates.">Spesialgods går til kolleger med riktige sertifikater.</p>
+          <div class="opts big">
+            <label class="opt"><input type="checkbox" name="goods" value="Standard"><span data-en="Standard goods">Vanlig gods</span></label>
+            <label class="opt"><input type="checkbox" name="goods" value="ADR"><span data-en="Dangerous goods (ADR)">Farlig gods (ADR)</span></label>
+            <label class="opt"><input type="checkbox" name="goods" value="Brannfarlig"><span data-en="Flammable goods">Brannfarlig gods</span></label>
+            <label class="opt"><input type="checkbox" name="goods" value="Varmegods"><span data-en="Heated goods (frost-sensitive)">Varmegods (frostømfintlig)</span></label>
+            <label class="opt"><input type="checkbox" name="goods" value="Lengdegods"><span data-en="Long goods">Lengdegods</span></label>
+            <label class="opt"><input type="checkbox" name="goods" value="Væske"><span data-en="Liquids or goods with odour">Væske eller gods med lukt</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz-step" data-step="3" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Volum</legend>
+          <h2 data-en="How much do you send?">Hvor mye sender dere?</h2>
+          <p class="lead" data-en="A rough estimate is fine.">Et grovt anslag holder.</p>
+          <div class="opts big">
+            <label class="opt"><input type="radio" name="vol" value="< 50 sendinger/mnd"><span data-en="Under 50 shipments a month">Under 50 sendinger i måneden</span></label>
+            <label class="opt"><input type="radio" name="vol" value="50–300 sendinger/mnd"><span data-en="50 to 300 a month">50 til 300 i måneden</span></label>
+            <label class="opt"><input type="radio" name="vol" value="300–1 000 sendinger/mnd"><span data-en="300 to 1,000 a month">300 til 1 000 i måneden</span></label>
+            <label class="opt"><input type="radio" name="vol" value="> 1 000 sendinger/mnd"><span data-en="Over 1,000 a month">Over 1 000 i måneden</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz-step" data-step="4" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Områder</legend>
+          <h2 data-en="Where does it go?">Hvor skal det?</h2>
+          <p class="lead" data-en="Choose the regions you deliver to.">Velg regionene dere leverer til.</p>
+          <div class="opts big">
+            <label class="opt"><input type="checkbox" name="reg" value="Hele landet"><span data-en="The whole country">Hele landet</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Østlandet"><span data-en="Eastern Norway">Østlandet</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Sørlandet"><span data-en="Southern Norway">Sørlandet</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Vestlandet"><span data-en="Western Norway">Vestlandet</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Midt-Norge"><span data-en="Central Norway">Midt-Norge</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Nord-Norge"><span data-en="Northern Norway">Nord-Norge</span></label>
+            <label class="opt"><input type="checkbox" name="reg" value="Import fra utlandet"><span data-en="Imports from abroad">Import fra utlandet</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz-step" data-step="5" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Systemer</legend>
+          <h2 data-en="Which systems do you use?">Hvilke systemer bruker dere?</h2>
+          <p class="lead" data-en="So we can plan the integration before the first meeting.">Så vi kan planlegge integrasjonen før første møte.</p>
+          <div class="opts big">
+            <label class="opt"><input type="checkbox" name="sys" value="Shopify"><span>Shopify</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="WooCommerce"><span>WooCommerce</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="Mystore"><span>Mystore</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="Visma"><span>Visma</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="Finago"><span>Finago</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="nShift"><span>nShift</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="Annet ERP"><span data-en="Other ERP">Annet ERP</span></label>
+            <label class="opt"><input type="checkbox" name="sys" value="Ingen"><span data-en="None yet">Ingen ennå</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="wiz-step" data-step="6" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Kontakt</legend>
+          <h2 data-en="Who should we talk to?">Hvem skal vi snakke med?</h2>
+          <p class="lead" data-en="We never share your details outside Ramberg.">Vi deler aldri opplysningene dine utenfor Ramberg.</p>
+          <div class="form-grid">
+            <div class="field"><label for="c-co" data-en="Company">Firma</label><input class="input" id="c-co" name="co" required autocomplete="organization"></div>
+            <div class="field"><label for="c-org" data-en="Org. no.">Org.nr.</label><input class="input" id="c-org" name="org" inputmode="numeric" placeholder="9 siffer" data-en-ph="9 digits"></div>
+            <div class="field"><label for="c-name" data-en="Your name">Ditt navn</label><input class="input" id="c-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="c-tel" data-en="Phone">Telefon</label><input class="input" id="c-tel" name="tel" type="tel" autocomplete="tel"></div>
+            <div class="field" style="grid-column:1/-1"><label for="c-mail" data-en="Email">E-post</label><input class="input" id="c-mail" name="mail" type="email" required autocomplete="email"></div>
+          </div>
+        </fieldset>
+
+        <div class="wiz-step" data-step="7" id="done"></div>
+
+        <p class="err" id="w-err" role="alert" style="margin-top:16px"></p>
+        <div class="wiz-nav" id="wiz-nav">
+          <button class="btn btn--ghost btn--plain" type="button" id="back" data-en="Back">Tilbake</button>
+          <button class="btn" type="submit" id="next"><span id="next-l" data-en="Next">Neste</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){
+  const f=document.getElementById('wiz'), steps=[...f.querySelectorAll('.wiz-step')], items=[...document.querySelectorAll('#wiz-list li')];
+  const bar=f.querySelector('.progress i'), back=document.getElementById('back'), nextL=document.getElementById('next-l'), err=document.getElementById('w-err');
+  let s=1; const N=6;
+  const vals=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(i=>i.value);
+  function go(n){ s=n; steps.forEach(st=>st.classList.toggle('active', +st.dataset.step===n));
+    items.forEach((li,i)=>{ li.classList.toggle('done', i+1<n); li.classList.toggle('cur', i+1===n); });
+    bar.style.width = Math.min(100,(n-1)/N*100)+'%'; back.style.visibility = n>1&&n<=N?'visible':'hidden';
+    const last = n===N; nextL.dataset.en = last?'Send enquiry':'Next'; nextL.dataset.no = last?'Send henvendelse':'Neste'; nextL.textContent = window.LANG==='en'?nextL.dataset.en:nextL.dataset.no;
+    err.textContent=''; const first = steps[n-1].querySelector('input'); if(first && n>1) first.focus({preventScroll:true});
+  }
+  function valid(){
+    if(s===1 && !vals('svc').length) return t('Velg minst én tjeneste.','Choose at least one service.');
+    if(s===2 && !vals('goods').length) return t('Velg minst én godstype.','Choose at least one goods type.');
+    if(s===3 && !vals('vol').length) return t('Velg omtrentlig volum.','Choose an approximate volume.');
+    if(s===4 && !vals('reg').length) return t('Velg minst ett område.','Choose at least one region.');
+    if(s===6){ const co=f.co.value.trim(), nm=f.elements['name'].value.trim(), m=f.mail.value.trim();
+      if(!co||!nm) return t('Fyll inn firma og navn.','Fill in company and name.');
+      if(!/^\S+@\S+\.\S+$/.test(m)) return t('E-postadressen ser ikke riktig ut. Sjekk at den har @ og domene.','That email address does not look right. Check it has an @ and a domain.'); }
+    return '';
+  }
+  function route(){
+    const sv=vals('svc'), g=vals('goods');
+    if(sv.includes('Container')&&sv.length===1) return {who:'Ramberg Container Transport', ini:'RC', tag:t('Container','Containers')};
+    if(sv.includes('Speditør')) return {who:t('KAM for speditører','Key account, forwarders'), ini:'KA', tag:t('Speditør','Forwarder')};
+    if(sv.includes('3PL')||sv.includes('Nettbutikk')) return {who:t('3PL- og lagerteamet i Sande','3PL and warehouse team, Sande'), ini:'3P', tag:'3PL'};
+    return {who:t('Salg transport og logistikk','Transport and logistics sales'), ini:'TL', tag:t('Transport','Transport')};
+  }
+  f.addEventListener('submit',e=>{ e.preventDefault(); const m=valid(); if(m){ err.textContent=m; return; }
+    if(s<N){ go(s+1); return; }
+    const r=route(), g=vals('goods').filter(x=>x!=='Standard');
+    const done=document.getElementById('done');
+    done.innerHTML=`<div class="check-anim"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>${t('Henvendelsen er sendt','Enquiry sent')}</h2>
+      <p class="lead">${t('Takk, '+f.elements['name'].value.split(' ')[0]+'. Du får svar innen 24 timer, og vi har lest svarene dine før vi tar kontakt.','Thank you, '+f.elements['name'].value.split(' ')[0]+'. You will hear from us within 24 hours, and we will have read your answers before we call.')}</p>
+      <div class="routed"><span class="av">${r.ini}</span><div><span class="small" style="color:#B3B1B6">${t('Sendt til','Sent to')}</span><br><b>${r.who}</b></div></div>
+      <div class="summary">
+        <div><span>${t('Tjenester','Services')}</span><b>${vals('svc').join(', ')}</b></div>
+        <div><span>${t('Spesialgods','Special goods')}</span><b>${g.length?g.join(', '):t('Nei','No')}</b></div>
+        <div><span>${t('Volum','Volume')}</span><b>${vals('vol')[0]}</b></div>
+        <div><span>${t('Områder','Regions')}</span><b>${vals('reg').join(', ')}</b></div>
+        <div><span>${t('Systemer','Systems')}</span><b>${vals('sys').join(', ')||t('Ikke oppgitt','Not given')}</b></div>
+      </div>
+      <a class="btn btn--ghost" href="leveringstid.html"><span>${t('Sjekk leveringstid mens du venter','Check delivery times while you wait')}</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>`;
+    steps.forEach(st=>st.classList.remove('active')); done.classList.add('active');
+    items.forEach(li=>{li.classList.remove('cur');li.classList.add('done');}); bar.style.width='100%';
+    document.getElementById('wiz-nav').style.display='none'; err.textContent=''; s=N+1;
+    console.info('CRM payload (prototype):', {tag:r.tag, owner:r.who, services:vals('svc'), goods:vals('goods'), volume:vals('vol')[0], regions:vals('reg'), systems:vals('sys')});
+  });
+  back.addEventListener('click',()=>go(Math.max(1,s-1)));
+  document.addEventListener('langchange',()=>{ if(s<=N) go(s); });
+  go(1);
+})();
+</script>
+</body>
+</html>
