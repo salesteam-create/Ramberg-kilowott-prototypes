@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftsmeldinger | Ramberg</title>
+<meta name="description" content="Vær, helligdager og ruteendringer som påvirker leveransene dine. Få varsler på e-post for din region.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="notices">
+<main id="main">
+<section class="page-hero" style="padding-bottom:28px">
+  <div class="wrap page-hero-split" style="align-items:end">
+    <div>
+      <span class="kicker" data-en="Service notices">Driftsmeldinger</span>
+      <h1 class="display" style="font-size:clamp(44px,7.4vw,108px)" data-en="What affects your deliveries">Det som påvirker leveransene</h1>
+    </div>
+    <form class="panel" id="alert" style="display:grid;gap:14px">
+      <div style="display:flex;gap:12px;align-items:center"><div class="ico-sq" style="margin:0"><svg><use href="#i-bell"/></svg></div><b data-en="Get notices by email">Få varsler på e-post</b></div>
+      <div class="opts" role="group" aria-label="Regioner">
+        <label class="opt"><input type="checkbox" name="r" value="Øst" checked><span data-en="East">Øst</span></label>
+        <label class="opt"><input type="checkbox" name="r" value="Sør"><span data-en="South">Sør</span></label>
+        <label class="opt"><input type="checkbox" name="r" value="Vest"><span data-en="West">Vest</span></label>
+        <label class="opt"><input type="checkbox" name="r" value="Midt"><span data-en="Central">Midt</span></label>
+        <label class="opt"><input type="checkbox" name="r" value="Nord"><span data-en="North">Nord</span></label>
+      </div>
+      <div class="subscribe" style="margin:0;max-width:none;box-shadow:inset 0 0 0 1px var(--line)">
+        <label class="sr-only" for="am">E-post</label><input id="am" type="email" placeholder="Din e-postadresse" data-en-ph="Your email address">
+        <button class="btn btn--plain" type="submit" data-en="Subscribe">Abonner</button>
+      </div>
+      <p class="err" id="aerr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="filter" role="group" aria-label="Filter">
+      <button type="button" aria-pressed="true" data-f="all" data-en="All">Alle</button>
+      <button type="button" aria-pressed="false" data-f="weather" data-en="Weather">Vær</button>
+      <button type="button" aria-pressed="false" data-f="holiday" data-en="Holidays">Helligdager</button>
+      <button type="button" aria-pressed="false" data-f="route" data-en="Route changes">Ruteendringer</button>
+    </div>
+    <div id="list">
+      <article class="notice warn" data-c="weather">
+        <div class="when"><b>16.12</b><span data-en="Active now">Aktiv nå</span></div>
+        <div><h2 data-en="Snow and closed mountain passes, Western Norway">Snø og stengte fjelloverganger, Vestlandet</h2><p data-en="Convoy driving may delay deliveries to Bergen and Sogn by up to one day. Freight is held safely at the terminal until the roads open.">Kolonnekjøring kan gi opptil én dags forsinkelse til Bergen og Sogn. Godset står trygt på terminal til veiene åpner.</p></div>
+        <span class="ntag red" data-en="Weather">Vær</span>
+      </article>
+      <article class="notice" data-c="holiday">
+        <div class="when"><b>22.12</b><span data-en="to 2 January">til 2. januar</span></div>
+        <div><h2 data-en="Christmas and New Year schedule">Drift i jul og nyttår</h2><p data-en="Last ordinary pickup before Christmas, reduced routes between the holidays and normal operation from the first working day in January. See the full overview in the portal.">Siste ordinære henting før jul, reduserte ruter mellom helligdagene og normal drift fra første virkedag i januar. Se full oversikt i Kundeportalen.</p></div>
+        <span class="ntag" data-en="Holidays">Helligdager</span>
+      </article>
+      <article class="notice" data-c="weather">
+        <div class="when"><b data-en="Oct to Apr">Okt–apr</b><span data-en="Seasonal">Sesong</span></div>
+        <div><h2 data-en="Heated goods season">Sesong for varmegods</h2><p data-en="Frost-sensitive goods must be marked as heated goods. Unmarked goods travel at your own risk in sub-zero temperatures.">Frostømfintlig gods må merkes som varmegods. Umerket gods sendes på egen risiko i minusgrader.</p></div>
+        <span class="ntag" data-en="Weather">Vær</span>
+      </article>
+      <article class="notice" data-c="route">
+        <div class="when"><b>05.01</b><span data-en="From">Fra</span></div>
+        <div><h2 data-en="New evening departure Langhus to Trondheim">Ny kveldsavgang Langhus–Trondheim</h2><p data-en="An extra departure gives shipments booked before 16:00 delivery in Trondheim the next working day.">En ekstra avgang gir levering i Trondheim neste virkedag for sendinger bestilt før kl. 16.</p></div>
+        <span class="ntag" data-en="Route change">Ruteendring</span>
+      </article>
+    </div>
+    <p class="note" style="margin-top:18px" data-en="Example notices in the prototype. Ramberg publishes the real ones, and subscribers only get notices for the regions they choose.">Eksempelvarsler i prototypen. Ramberg publiserer de ekte, og abonnenter får bare varsler for regionene de velger.</p>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#list .notice').forEach(n=>n.style.display = b.dataset.f==='all'||n.dataset.c===b.dataset.f ? '' : 'none');
+}));
+document.getElementById('alert').addEventListener('submit',e=>{ e.preventDefault(); const m=document.getElementById('am').value.trim(), err=document.getElementById('aerr');
+  const regs=[...document.querySelectorAll('[name=r]:checked')].map(x=>x.value);
+  if(!regs.length){ err.textContent=t('Velg minst én region.','Choose at least one region.'); return; }
+  if(!/^\S+@\S+\.\S+$/.test(m)){ err.textContent=t('Skriv inn en gyldig e-postadresse.','Enter a valid email address.'); return; }
+  e.target.innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div class="check-anim" style="width:48px;height:48px;margin:0"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>${t('Du abonnerer','You are subscribed')}</b><p class="small" style="margin:2px 0 0">${t('Varsler for ','Notices for ')}${regs.join(', ')}</p></div></div>`;
+});
+</script>
+</body>
+</html>
