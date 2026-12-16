@@ -38,18 +38,57 @@
   /* ---------- Header + footer ---------- */
   const page = document.body.dataset.page || '';
   const navItems = [
-    ['vareeiere.html','Vareeiere','Shippers','shippers'],
-    ['speditorer.html','Speditører','Forwarders','forwarders'],
-    ['nettbutikk.html','Nettbutikk og 3PL','E-commerce and 3PL','ecom'],
     ['leveringstid.html','Leveringstid','Delivery times','lead'],
     ['driftsmeldinger.html','Driftsmeldinger','Service notices','notices'],
+    ['partner.html','Kjør for oss','Drive for us','partner'],
   ];
+  const svcList = [
+    ['vareeiere.html#stykkgods','svc-partload','Stykk- og partigods','Part-load freight','Faste ruter, opptil 2 000 kg via terminal','Fixed routes, up to 2,000 kg via terminal'],
+    ['vareeiere.html#crossdock','svc-crossdock','Cross-docking','Cross-docking','Mange leverandører, én levering','Many suppliers, one delivery'],
+    ['nettbutikk.html','svc-warehouse','Lager og 3PL','Warehouse and 3PL','AutoStore og lagerstyring','AutoStore and warehouse management'],
+    ['nettbutikk.html#fit','svc-ecom','Lager for nettbutikker','E-commerce fulfilment','Plukk, pakk og levering samme kveld','Pick, pack, same-evening delivery'],
+    ['vareeiere.html#container','svc-container','Container','Containers','Dør til dør med bil, bane og båt','Door to door by road, rail and sea'],
+  ];
+  const forList = [
+    ['vareeiere.html','i-factory','Vareeiere','Shippers','Produsenter og grossister','Manufacturers and wholesalers','shippers'],
+    ['speditorer.html','i-handshake','Speditører','Forwarders','Nøytral partner med egne terminaler','Neutral partner with own terminals','forwarders'],
+    ['nettbutikk.html','i-cart','Nettbutikk og 3PL','E-commerce and 3PL','Lager, plukk og hjemlevering','Warehouse, picking and home delivery','ecom'],
+  ];
+  const inSvc = ['shippers','forwarders','ecom'].includes(page);
+  const mega = `
+      <div class="nav-dd">
+        <button type="button" class="nav-trig" aria-expanded="false" aria-controls="mega" ${inSvc?'aria-current="page"':''}><span data-en="Services">Tjenester</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mega" id="mega">
+          <div class="mega-in">
+            <div class="mega-col mega-svc">
+              <span class="mega-h" data-en="What we do">Det vi gjør</span>
+              <div class="mega-grid">
+                ${svcList.map(x=>`<a class="mg-svc" href="${x[0]}"><span class="mg-th"><img src="${IMG}${x[1]}.webp" alt="" loading="lazy"></span><span><b data-en="${x[3]}">${x[2]}</b><small data-en="${x[5]}">${x[4]}</small></span></a>`).join('')}
+                <a class="mg-svc mg-all" href="index.html#tjenester"><span class="mg-th"><svg><use href="#i-grid"/></svg></span><span><b data-en="All services">Alle tjenester</b><small data-en="Overview on the front page">Oversikt på forsiden</small></span></a>
+              </div>
+            </div>
+            <div class="mega-col mega-for">
+              <span class="mega-h" data-en="Solutions for">Løsninger for</span>
+              ${forList.map(x=>`<a class="mg-for" href="${x[0]}" ${page===x[6]?'aria-current="page"':''}><span class="mg-ic"><svg><use href="#${x[1]}"/></svg></span><span><b data-en="${x[3]}">${x[2]}</b><small data-en="${x[5]}">${x[4]}</small></span></a>`).join('')}
+              <div class="mg-links">
+                <a href="sporing.html"><svg><use href="#i-search"/></svg><span data-en="Track a shipment">Spor sending</span></a>
+                <a href="https://portal.ramberg.no/"><svg><use href="#i-user"/></svg><span data-en="Customer portal">Kundeportal</span></a>
+              </div>
+            </div>
+            <a class="mega-feat" href="leveringstid.html">
+              <img src="${IMG}ramberg-scania-road.webp" alt="" loading="lazy">
+              <span class="mf-c"><span class="mf-k" data-en="Delivery times">Leveringstid</span><b data-en="How long does your route take?">Hvor lang tid tar din rute?</b><span class="mf-go"><span data-en="Check now">Sjekk nå</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></span></span>
+            </a>
+          </div>
+        </div>
+      </div>`;
   const header = `
 <a class="skip" href="#main" data-en="Skip to content">Hopp til innhold</a>
 <header class="header" id="top">
   <div class="wrap-wide">
     <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><img src="${IMG}logo-reg.png" alt="Ramberg" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'Ramberg'}))"></a>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
+      ${mega}
       ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
     </nav>
     <div class="head-actions">
@@ -139,6 +178,19 @@
   /* mobile menu */
   const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
+  /* services mega menu */
+  { const dd=document.querySelector('.nav-dd'), trig=dd.querySelector('.nav-trig');
+    const scrim=document.createElement('div'); scrim.className='mega-scrim'; document.body.appendChild(scrim);
+    const desk=()=>matchMedia('(min-width:1081px)').matches; let tm;
+    const set=o=>{ clearTimeout(tm); dd.classList.toggle('open',o); trig.setAttribute('aria-expanded',o); hdr.classList.toggle('mega-on',o&&desk()); scrim.classList.toggle('on',o&&desk()); };
+    trig.addEventListener('click',()=>set(!dd.classList.contains('open')));
+    dd.addEventListener('mouseenter',()=>{ if(desk()){ clearTimeout(tm); tm=setTimeout(()=>set(true),90);} });
+    dd.addEventListener('mouseleave',()=>{ if(desk()){ clearTimeout(tm); tm=setTimeout(()=>set(false),220);} });
+    scrim.addEventListener('click',()=>set(false));
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&dd.classList.contains('open')){ set(false); trig.focus(); } });
+    document.addEventListener('click',e=>{ if(!dd.contains(e.target)&&dd.classList.contains('open')) set(false); });
+  }
 
   /* ---------- Language toggle ---------- */
   function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
