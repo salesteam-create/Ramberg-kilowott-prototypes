@@ -806,3 +806,9 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .dots .bar{width:clamp(28px,2.8vw,54px);height:2px}
 .dots button+.bar,.dots .bar+button{margin-left:0}
 @media (max-width:900px){.dots button{width:50px;height:50px;font-size:16px}.dots .bar{width:24px}}
+
+/* difference overlay: vertically centred, single-line descriptions */
+.dx-over{top:0;bottom:0;left:clamp(24px,3vw,48px);justify-content:center;width:min(400px,42%);gap:12px}
+.dx-card{padding:14px 18px 14px 14px}
+.dx-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-btn{margin-top:8px}
