@@ -252,12 +252,13 @@
     <a class="btn btn--light" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
   </div>
   <div class="pb-row"><div class="pb-track" id="pmqA"></div></div>
-  <div class="wrap"><dl class="pb-facts reveal">
-    <div><dt data-en="Quality">Kvalitet</dt><dd data-en="ISO 9001:2015 for transport, terminal and warehousing">ISO 9001:2015 for transport, terminal og lager</dd></div>
-    <div><dt data-en="Environment">Miljø</dt><dd data-en="Miljøfyrtårn certified, 100% renewable power">Miljøfyrtårn-sertifisert, 100 % fornybar strøm</dd></div>
-    <div><dt data-en="Award">Pris</dt><dd data-en="Environmental Prize 2025, NHO Logistics and Transport">Miljøprisen 2025, NHO Logistikk og Transport</dd></div>
-    <div><dt data-en="Reporting">Rapportering</dt><dd data-en="CO₂ reports per customer, ready for tenders">CO₂-rapporter per kunde, klare for anbud</dd></div>
-  </dl></div>
+  <div class="wrap"><ul class="pb-logos" aria-label="Sertifiseringer">
+    <li class="lg-iso"><span class="lg-box">ISO</span><span class="lg-txt"><b>9001:2015</b><span data-en="Quality management">Kvalitetsledelse</span></span></li>
+    <li class="lg-mft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9h4l1.4 10H8.6zM10.6 9V6.6h2.8V9M12 4.4v2.2M9.2 13.4l5.4-1.8M9 17l6-2M6.4 6.2L4.4 5.4M17.6 6.2l2-.8M6 19.6h12"/></svg><span class="lg-stack">MILJØ<br>FYRTÅRN</span></li>
+    <li class="lg-prize"><span class="lg-yr">2025</span><span class="lg-txt"><b data-en="Environmental Prize">Miljøprisen</b><span data-en="NHO Logistics &amp; Transport">NHO Logistikk og Transport</span></span></li>
+    <li class="lg-ren"><span class="lg-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.6L7.6 13h4.2l-1 6.4L16.4 11h-4.2z"/></svg></span><span class="lg-mono" data-en="100% renewable&lt;br&gt;power">100 % fornybar<br>strøm</span></li>
+    <li class="lg-co2"><span class="lg-co">CO<sub>2</sub></span><span class="lg-caps" data-en="Climate report&lt;br&gt;per customer">KLIMARAPPORT<br>PER KUNDE</span></li>
+  </ul></div>
 </section>
 
 <section class="sec white" id="aktuelt" style="padding-top:0">
@@ -571,7 +572,7 @@ const PB_ICO={
 };
 const PMQ_BIG=[['iso','ISO 9001','ISO 9001'],['award','Miljøprisen 2025','Environmental Prize 2025'],['tower','Miljøfyrtårn','Miljøfyrtårn'],['target','95 % levert etter plan','95% delivered on plan'],['bolt','100 % fornybar strøm','100% renewable power'],['sun','10 000 m² solceller','10,000 m² of solar panels']];
 function drawPMQ(){ const L=window.LANG==='en'?2:1;
-  const one=PMQ_BIG.map(m=>`<span class="pb-item"><span class="pb-seal"><svg viewBox="0 0 24 24" aria-hidden="true">${PB_ICO[m[0]]}</svg></span><span class="pb-word">${m[L]}</span></span>`).join('');
+  const one=PMQ_BIG.map(m=>`<span class="pb-word">${m[L]}</span><i class="pb-dot"></i>`).join('');
   document.getElementById('pmqA').innerHTML=`<div class="pb-set">${one}</div><div class="pb-set" aria-hidden="true">${one}</div>`; }
 drawPMQ(); document.addEventListener('langchange',drawPMQ);
 document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
