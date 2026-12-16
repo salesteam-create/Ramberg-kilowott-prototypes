@@ -1352,3 +1352,4 @@ main h1.display{font-size:clamp(46px,5.4vw,100px)!important;letter-spacing:-.045
 .mg-all-link:hover{text-decoration:underline;text-underline-offset:3px}
 .nav .mega .mg-all-link{padding:0;border-radius:0;background:none}
 @media (max-width:1080px){.mega-svc{grid-template-columns:1fr}}
+.mega-for{border-left:0}.mg-links{border-top:0;padding-top:4px}
