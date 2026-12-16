@@ -205,7 +205,11 @@
   /* animated logo: plays once, replays on hover */
   { const lv=document.querySelector('.brand-vid');
     if(lv){ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ lv.removeAttribute('autoplay'); lv.pause(); }
-      else { lv.play().catch(()=>{}); lv.closest('.brand').addEventListener('mouseenter',()=>{ if(lv.ended||lv.currentTime>lv.duration-.05){ lv.currentTime=0; lv.play().catch(()=>{}); } }); } } }
+      else { lv.play().catch(()=>{});
+        /* home page: loop, holding the finished logo for a moment between runs */
+        if(page==='home') lv.addEventListener('ended',()=>setTimeout(()=>{ if(document.hidden) return; lv.currentTime=0; lv.play().catch(()=>{}); },2500));
+        document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&page==='home'&&lv.ended){ lv.currentTime=0; lv.play().catch(()=>{}); } });
+        lv.closest('.brand').addEventListener('mouseenter',()=>{ if(lv.ended||lv.currentTime>lv.duration-.05){ lv.currentTime=0; lv.play().catch(()=>{}); } }); } } }
 
   /* services mega menu */
   { const dd=document.querySelector('.nav-dd'), trig=dd.querySelector('.nav-trig');
