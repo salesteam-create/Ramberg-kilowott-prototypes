@@ -233,21 +233,13 @@
 <!-- PROOF WALL -->
 <section class="sec white" id="baerekraft" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="kicker" data-en="Proof">Dokumentert</span><h2 class="h2" data-en="Trusted along the whole line">Til å stole på hele veien</h2></div>
-      <div style="max-width:44ch"><p class="lead" style="margin:0 0 18px" data-en="Quality and climate documentation that tenders ask for, ready to attach.">Kvalitets- og klimadokumentasjon som anbud spør etter, klar til å legge ved.</p>
-      <a class="btn btn--grey" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a></div>
+    <div class="tw-head reveal">
+      <span class="kicker" data-en="Proof">Dokumentert</span>
+      <h2 class="h2" data-en="Trusted along the whole line">Til å stole på hele veien</h2>
+      <p class="lead" data-en="Quality and climate documentation that tenders ask for, ready to attach.">Kvalitets- og klimadokumentasjon som anbud spør etter, klar til å legge ved.</p>
+      <a class="btn btn--grey" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
-    <div class="proofwall reveal">
-      <div class="trustcard">
-        <span class="lbl" data-en="Delivery reliability">Leveringssikkerhet</span>
-        <div class="n">95<em> %</em></div>
-        <div class="sub" data-en="Delivered according to agreed transit plan">Levert etter avtalt fremføringsplan</div>
-        <div class="badges"><span><svg><use href="#i-shield"/></svg></span><span><svg><use href="#i-leaf"/></svg></span><span><svg><use href="#i-award"/></svg></span><span><svg><use href="#i-grid"/></svg></span></div>
-        <div class="foot" data-en="ISO 9001, Miljøfyrtårn, Environmental Prize 2025">ISO 9001, Miljøfyrtårn, Miljøprisen 2025</div>
-      </div>
-      <div class="pw-scroll"><div class="pw-track" id="pw"></div></div>
-    </div>
+    <div class="tw reveal" id="pw" aria-label="Dokumentasjon"></div>
   </div>
 </section>
 
@@ -302,11 +294,11 @@ const PW=[
   {no:'Først i Norge med EAN-standarden for kolli- og sendingsnummer.',en:'First Norwegian carrier on the EAN standard for parcel numbering.',sNo:'Standarder',sEn:'Standards',sub:'EAN',i:'i-doc'},
   {no:'CO₂-rapporter til kundene, og jernbane der det er et reelt alternativ.',en:'CO₂ reports for customers, and rail wherever it is a real option.',sNo:'Rapportering',sEn:'Reporting',sub:'Miljøfyrtårn',i:'i-rail'}
 ];
-const ticks='<svg><use href="#i-check"/></svg>'.repeat(5);
+PW.splice(1,0,{no:'95 % av sendingene levert etter avtalt fremføringsplan.',en:'95% of shipments delivered on the agreed transit plan.',sNo:'Leveringssikkerhet',sEn:'Delivery reliability',sub:'ISO 9001',i:'i-check'});
 function drawPW(){ const L=window.LANG==='en';
-  const cols=PW.map((c,k)=>{ const card=`<div class="pw-card"><p style="font-family:var(--head);font-size:17px;letter-spacing:-.02em;line-height:1.3;margin:0">${L?c.en:c.no}</p><div class="by"><i><svg><use href="#${c.i}"/></svg></i><div><b>${L?c.sEn:c.sNo}</b><span>${c.sub}</span></div></div></div>`;
-    const ic=`<div class="pw-icons">${ticks}</div>`; return `<div class="pw-col">${k%2?card+ic:ic+card}</div>`; }).join('');
-  document.getElementById('pw').innerHTML=cols+cols; }
+  const card=c=>`<figure class="tw-card"><p>${L?c.en:c.no}</p><figcaption><i><svg><use href="#${c.i}"/></svg></i><span><b>${L?c.sEn:c.sNo}</b><small>${c.sub}</small></span></figcaption></figure>`;
+  const col=(start,dur)=>{ const list=PW.map((_,k)=>PW[(k+start)%PW.length]).map(card).join(''); return `<div class="tw-col" style="--d:${dur}s"><div class="tw-track">${list}${list.replace(/<figure /g,'<figure aria-hidden="true" ')}</div></div>`; };
+  document.getElementById('pw').innerHTML=col(0,46)+col(2,58)+col(4,50); }
 drawPW(); document.addEventListener('langchange',drawPW);
 document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
 
