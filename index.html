@@ -245,6 +245,15 @@
 </section>
 
 <!-- NEWS -->
+<!-- Proof marquee: real, checkable credentials + tender pack -->
+<section class="proof-band" aria-label="Dokumentasjon">
+  <div class="wrap proof-head">
+    <div><span class="kicker" data-en="Documented">Dokumentert</span><p class="proof-line" data-en="Certificates and climate data, ready for your tender.">Sertifikater og klimadata, klare for anbudet ditt.</p></div>
+    <a class="btn btn--grey" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+  <div class="proof-mq"><div class="proof-track" id="pmq"></div></div>
+</section>
+
 <section class="sec white" id="aktuelt" style="padding-top:0">
   <div class="wrap">
     <div class="reveal"><span class="kicker" data-en="Latest from Ramberg">Aktuelt</span><h2 class="h2" data-en="News">Nyheter</h2></div>
@@ -544,6 +553,13 @@ document.addEventListener('langchange',()=>show(cur));
     else if(on){ measure(); target(); P=T; set(); } }
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',mode); mq.addEventListener('change',mode); mode();
 })();
+
+/* ---------- Proof marquee ---------- */
+const PMQ=[['i-shield','ISO 9001:2015-sertifisert','ISO 9001:2015 certified'],['i-award','Miljøprisen 2025, NHO Logistikk og Transport','Environmental Prize 2025, NHO Logistics and Transport'],['i-leaf','Miljøfyrtårn-sertifisert','Miljøfyrtårn certified'],['i-check','95 % levert etter plan','95% delivered on plan'],['i-leaf','100 % fornybar strøm','100% renewable power'],['i-grid','10 000 m² solceller på Langhus','10,000 m² of solar panels at Langhus'],['i-truck','Først i Norge med solcelledrevet elektrisk terminaltraktor','First in Norway with a solar-powered electric terminal tractor'],['i-doc','Først i Norge med EAN-standarden for kolli','First Norwegian carrier on the EAN parcel standard'],['i-rail','CO₂-rapporter til kundene','CO₂ reports for customers']];
+function drawPMQ(){ const L=window.LANG==='en'; const one=PMQ.map(m=>`<span class="pq"><svg><use href="#${m[0]}"/></svg>${L?m[2]:m[1]}</span>`).join('');
+  document.getElementById('pmq').innerHTML=one+one.replace(/class="pq"/g,'class="pq" aria-hidden="true"'); }
+drawPMQ(); document.addEventListener('langchange',drawPMQ);
+document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
 </script>
 </body>
 </html>
