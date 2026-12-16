@@ -40,14 +40,19 @@
   </div>
 </section>
 
-<!-- DIFFERENCE -->
-<section class="sec">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker" data-en="The Ramberg difference">Ramberg-forskjellen</span>
-      <h2 class="h2" data-en="One network, three ways in">Ett nettverk, tre veier inn</h2>
-      <p class="lead" data-en="Goods owners, forwarders and online stores need different things from us. Choose your route.">Vareeiere, speditører og nettbutikker trenger forskjellige ting fra oss. Velg din vei.</p>
+<!-- DIFFERENCE: scroll intro -->
+<section class="dx" id="difference">
+  <div class="dx-pin">
+    <div class="dx-copy">
+      <span class="kicker dx-fade" data-en="The Ramberg difference">Ramberg-forskjellen</span>
+      <h2 class="h2 dx-h" data-en="One network, three ways in">Ett nettverk, tre veier inn</h2>
+      <p class="lead dx-fade" data-en="Goods owners, forwarders and online stores need different things from us. Choose your route.">Vareeiere, speditører og nettbutikker trenger forskjellige ting fra oss. Velg din vei.</p>
     </div>
+    <div class="dx-media"><img src="assets/img/ramberg-scania-road.webp" alt="Ramberg-lastebil på vei langs fjorden"></div>
+  </div>
+</section>
+<section class="sec dx-after">
+  <div class="wrap">
     <div class="diff">
       <div class="reveal"><a class="btn btn--grey" href="bli-kunde.html"><span data-en="Not sure? Start here">Usikker? Start her</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a></div>
       <div class="diff-cards stagger">
@@ -283,6 +288,38 @@ function drawPW(){ const L=window.LANG==='en';
 drawPW(); document.addEventListener('langchange',drawPW);
 document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
 
+
+/* ---------- Difference: image shrinks to a card, heading un-blurs ---------- */
+(function(){
+  const sec=document.querySelector('.dx'); if(!sec) return;
+  const pin=sec.querySelector('.dx-pin'), media=sec.querySelector('.dx-media'), copy=sec.querySelector('.dx-copy'), h=sec.querySelector('.dx-h'), fades=sec.querySelectorAll('.dx-fade');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let words=[], T=0, P=0, raf=0;
+  function split(){ const txt=h.textContent.trim(); h.innerHTML=txt.split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' '); words=[...h.querySelectorAll('.w')]; draw(P); }
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=t=>1-Math.pow(1-t,3), lerp=(a,b,t)=>a+(b-a)*t;
+  function draw(p){
+    const PW=pin.clientWidth, PH=pin.clientHeight, narrow=PW<700;
+    const cb=copy.offsetTop+copy.offsetHeight+(narrow?24:40);
+    let cw=Math.min(PW*(narrow?.88:.6), 880), ch=cw*.56;
+    const room=PH-cb-PH*.06; if(ch>room){ ch=Math.max(160,room); cw=ch/.56; }
+    sec.style.marginBottom=-Math.max(0,PH-(cb+ch)-24)+'px';
+    const q=ease(clamp((p-.04)/.6));
+    media.style.left=lerp(0,(PW-cw)/2,q)+'px'; media.style.top=lerp(0,cb,q)+'px';
+    media.style.width=lerp(PW,cw,q)+'px'; media.style.height=lerp(PH,ch,q)+'px';
+    media.style.borderRadius=lerp(0,14,q)+'px';
+    media.firstElementChild.style.transform=`scale(${lerp(1.12,1,q)})`;
+    const n=words.length||1;
+    words.forEach((w,i)=>{ const k=ease(clamp((p-.32-i/n*.3)/.18)); w.style.opacity=k; w.style.filter=`blur(${(1-k)*12}px)`; w.style.transform=`translateY(${(1-k)*.35}em)`; });
+    fades.forEach((f,i)=>{ const k=ease(clamp((p-(i?.62:.26))/.16)); f.style.opacity=k; f.style.filter=`blur(${(1-k)*8}px)`; });
+  }
+  function target(){ const r=sec.getBoundingClientRect(); T=clamp(-r.top/(r.height-pin.clientHeight)); if(!raf) raf=requestAnimationFrame(tick); }
+  function tick(){ P+=(T-P)*.09; if(Math.abs(T-P)<.0005) P=T; draw(P); raf=P===T?0:requestAnimationFrame(tick); }
+  if(reduce){ sec.classList.add('dx-static'); return; }
+  split();
+  document.addEventListener('langchange',()=>setTimeout(split));
+  addEventListener('scroll',target,{passive:true}); addEventListener('resize',()=>draw(P));
+  target(); P=T; draw(P);
+})();
 /* ---------- Diagonal wedge: scroll-driven ---------- */
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wedge=document.querySelector('.wedge'), dark=document.querySelector('.wedge-dark'), truck=document.querySelector('.wedge-truck'), wcopy=document.querySelector('.wedge-copy');
