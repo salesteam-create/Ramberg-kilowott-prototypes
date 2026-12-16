@@ -44,17 +44,18 @@
     ['kontakt.html','Kontakt','Contact','contact'],
   ];
   const svcList = [
-    ['vareeiere.html#stykkgods','svc-partload','Stykk- og partigods','Part-load freight','Faste ruter, opptil 2 000 kg via terminal','Fixed routes, up to 2,000 kg via terminal'],
-    ['vareeiere.html#crossdock','svc-crossdock','Cross-docking','Cross-docking','Mange leverandører, én levering','Many suppliers, one delivery'],
-    ['nettbutikk.html','svc-warehouse','Lager og 3PL','Warehouse and 3PL','AutoStore og lagerstyring','AutoStore and warehouse management'],
-    ['nettbutikk.html#fit','svc-ecom','Lager for nettbutikker','E-commerce fulfilment','Plukk, pakk og levering samme kveld','Pick, pack, same-evening delivery'],
-    ['vareeiere.html#container','svc-container','Container','Containers','Dør til dør med bil, bane og båt','Door to door by road, rail and sea'],
+    ['vareeiere.html#stykkgods','svc-partload','Stykk- og partigods','Part-load freight','Faste ruter, opptil 2 000 kg via terminal','Fixed routes, up to 2,000 kg via terminal','t'],
+    ['vareeiere.html#crossdock','svc-crossdock','Cross-docking','Cross-docking','Mange leverandører, én levering','Many suppliers, one delivery','t'],
+    ['nettbutikk.html','svc-warehouse','Lager og 3PL','Warehouse and 3PL','AutoStore og lagerstyring','AutoStore and warehouse management','l'],
+    ['nettbutikk.html#fit','svc-ecom','Lager for nettbutikker','E-commerce fulfilment','Plukk, pakk og levering samme kveld','Pick, pack, same-evening delivery','l'],
+    ['vareeiere.html#container','svc-container','Container','Containers','Dør til dør med bil, bane og båt','Door to door by road, rail and sea','t'],
   ];
   const forList = [
     ['vareeiere.html','i-factory','Vareeiere','Shippers','Produsenter og grossister','Manufacturers and wholesalers','shippers'],
     ['speditorer.html','i-handshake','Speditører','Forwarders','Nøytral partner med egne terminaler','Neutral partner with own terminals','forwarders'],
     ['nettbutikk.html','i-cart','Nettbutikk og 3PL','E-commerce and 3PL','Lager, plukk og hjemlevering','Warehouse, picking and home delivery','ecom'],
   ];
+  const svcItem = x=>`<a class="mg-svc" href="${x[0]}"><span class="mg-th"><img src="${IMG}${x[1]}.webp" alt="" loading="lazy"></span><span><b data-en="${x[3]}">${x[2]}</b><small data-en="${x[5]}">${x[4]}</small></span></a>`;
   const inSvc = ['shippers','forwarders','ecom'].includes(page);
   const mega = `
       <div class="nav-dd">
@@ -62,10 +63,14 @@
         <div class="mega" id="mega">
           <div class="mega-in">
             <div class="mega-col mega-svc">
-              <span class="mega-h" data-en="What we do">Det vi gjør</span>
-              <div class="mega-grid">
-                ${svcList.map(x=>`<a class="mg-svc" href="${x[0]}"><span class="mg-th"><img src="${IMG}${x[1]}.webp" alt="" loading="lazy"></span><span><b data-en="${x[3]}">${x[2]}</b><small data-en="${x[5]}">${x[4]}</small></span></a>`).join('')}
-                <a class="mg-svc mg-all" href="index.html#tjenester"><span class="mg-th"><svg><use href="#i-grid"/></svg></span><span><b data-en="All services">Alle tjenester</b><small data-en="Overview on the front page">Oversikt på forsiden</small></span></a>
+              <div class="mega-group">
+                <span class="mega-h" data-en="Transport solutions">Transportløsninger</span>
+                ${svcList.filter(x=>x[6]==='t').map(svcItem).join('')}
+              </div>
+              <div class="mega-group">
+                <span class="mega-h" data-en="Warehouse solutions">Lagerløsninger</span>
+                ${svcList.filter(x=>x[6]==='l').map(svcItem).join('')}
+                <a class="mg-all-link" href="index.html#tjenester"><svg><use href="#i-grid"/></svg><span data-en="All services">Alle tjenester</span></a>
               </div>
             </div>
             <div class="mega-col mega-for">
