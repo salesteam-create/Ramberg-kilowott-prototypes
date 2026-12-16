@@ -56,7 +56,7 @@
     ['nettbutikk.html','i-cart','Nettbutikk og 3PL','E-commerce and 3PL','Lager, plukk og hjemlevering','Warehouse, picking and home delivery','ecom'],
   ];
   const svcItem = x=>`<a class="mg-svc" href="${x[0]}"><span class="mg-th"><img src="${IMG}${x[1]}.webp" alt="" loading="lazy"></span><span><b data-en="${x[3]}">${x[2]}</b><small data-en="${x[5]}">${x[4]}</small></span></a>`;
-  const inSvc = ['shippers','forwarders','ecom'].includes(page);
+  const inSvc = ['shippers','forwarders','ecom','services'].includes(page);
   const mega = `
       <div class="nav-dd">
         <button type="button" class="nav-trig" aria-expanded="false" aria-controls="mega" ${inSvc?'aria-current="page"':''}><span data-en="Services">Tjenester</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -70,7 +70,7 @@
               <div class="mega-group">
                 <span class="mega-h" data-en="Warehouse solutions">Lagerløsninger</span>
                 ${svcList.filter(x=>x[6]==='l').map(svcItem).join('')}
-                <a class="mg-all-link" href="index.html#tjenester"><svg><use href="#i-grid"/></svg><span data-en="All services">Alle tjenester</span></a>
+                <a class="mg-all-link" href="tjenester.html" ${page==='services'?'aria-current="page"':''}><svg><use href="#i-grid"/></svg><span data-en="All services">Alle tjenester</span></a>
               </div>
             </div>
             <div class="mega-col mega-for">
@@ -140,6 +140,7 @@
         </div>
       </div>
       <div><h4 data-en="Customers">Kunder</h4><ul>
+        <li><a href="tjenester.html" data-en="All services">Alle tjenester</a></li>
         <li><a href="vareeiere.html" data-en="Shippers">Vareeiere</a></li>
         <li><a href="speditorer.html" data-en="Forwarders">Speditører</a></li>
         <li><a href="nettbutikk.html" data-en="E-commerce">Nettbutikk</a></li>

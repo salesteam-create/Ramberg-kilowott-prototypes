@@ -1369,3 +1369,12 @@ body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
 @media (max-width:600px){.opt{max-width:100%;min-width:0}.opt span{display:flex;white-space:normal;max-width:100%}.opts.big .opt{flex:1 1 100%}.opts.big .opt span{min-width:0}}
 @media (max-width:600px){.opt span span{display:block;min-width:0}}
 @media (max-width:1180px){.hero--full .hero-inner{grid-template-columns:minmax(0,1fr)}.hero--full .hero-panel{justify-self:start;width:min(520px,100%)}}
+/* Tjenester overview: clickable cards, 3-up row */
+.fx-link{text-decoration:none}
+.fx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fx-go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s,color .3s,transform .3s}
+.fx-go svg{width:16px;height:16px;fill:none;stroke:currentColor}
+.fx-link:hover .fx-go,.fx-link:focus-visible .fx-go{background:#fff;color:#111;transform:rotate(-45deg)}
+.fx-row--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fx-row--3 .fx-body h3{font-size:clamp(26px,2.2vw,40px)}
+@media (max-width:1080px){.fx-row--3{grid-template-columns:minmax(0,1fr)}.fx-row--3 .fx-card{min-height:clamp(380px,60vw,520px)}}
