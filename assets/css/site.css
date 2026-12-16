@@ -812,3 +812,5 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .dx-card{padding:14px 18px 14px 14px}
 .dx-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dx-btn{margin-top:8px}
+.dots button{position:relative;z-index:1}
+.dots .bar{z-index:0}
