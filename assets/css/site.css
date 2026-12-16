@@ -939,3 +939,7 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .wedge-copy p{max-width:18ch;text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6)}
 @media (max-width:900px){.wedge-flag{height:min(86vw,52vh)}}
 @media (max-width:900px){.wedge-flag{height:min(74vw,52vh)}}
+/* dark shade over the flag once the line shows */
+.wedge-flag{transition:opacity .9s var(--ease)}
+.wedge-sticky:has(.wedge-copy.on) .wedge-flag{opacity:.45}
+.wedge-copy p{text-shadow:0 2px 18px rgba(0,0,0,.45)}
