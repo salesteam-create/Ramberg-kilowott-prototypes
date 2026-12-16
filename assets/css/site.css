@@ -917,3 +917,18 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 /* network panel on the left */
 @media (min-width:901px){.netv-panel{left:clamp(20px,4vw,80px);right:auto}
 .netv-pin::after{background:linear-gradient(to right,rgba(3,10,22,.78),rgba(3,10,22,.35) 40%,rgba(3,10,22,0) 62%)}}
+
+/* wedge: pure black sheet with waving Norway flag */
+.wedge-dark{background:#000}
+.wedge-flag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%}
+@media (min-width:901px){.wedge-copy{left:46%;right:clamp(24px,5vw,96px);text-align:left;padding:0}.wedge-copy p{max-width:14ch;text-wrap:balance}}
+@media (max-width:900px){.wedge-flag{object-position:14% 50%}.wedge-copy{top:auto;bottom:12vh;transform:none}}
+.wedge-flag{inset:auto;top:50%;left:clamp(0px,2vw,40px);height:min(86%,calc(46vw * 9 / 16 / .36));width:auto;object-fit:contain;transform:translateY(-50%)}
+@media (max-width:900px){.wedge-flag{top:5%;left:-8%;height:60%;transform:none}}
+.wedge-flag{height:min(78%,40vw);top:calc(50% + 24px);left:clamp(0px,3vw,56px)}
+@media (max-width:900px){.wedge-flag{height:min(112vw,56vh);top:calc(var(--hdr-h,64px) + 4vh);left:-6vw;transform:none}}
+.wedge-flag{height:min(74%,46vw)}
+@media (min-width:901px){.wedge-copy{left:58%}}
+@media (max-width:900px){.wedge-flag{height:87vw;left:-25vw;top:calc(var(--hdr-h,64px) + 8vh)}}
+@media (max-width:900px){.wedge-flag{height:72vw;left:-14vw;top:calc(var(--hdr-h,64px) + 14vh)}}
+@media (max-width:900px){.wedge-flag{top:calc(var(--hdr-h,64px) + 20vh)}.wedge-copy{bottom:16vh}}
