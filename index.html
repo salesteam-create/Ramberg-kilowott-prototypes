@@ -147,7 +147,7 @@
           <button class="btn" type="submit"><span data-en="Check route">Sjekk rute</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></button>
         </form>
         <div class="netv-res" id="sc"><b id="sc-n">3</b><div><span id="sc-l">virkedager</span><p id="cb-out" aria-live="polite"></p></div></div>
-        <p class="netv-note" data-en="Indicative working days for groupage. Sample route data.">Veiledende virkedager for stykkgods. Eksempeldata.</p>
+        <p class="netv-note" data-en="Indicative working days for groupage. CO₂ is an estimate per 400 kg pallet (GLEC factors). Sample route data.">Veiledende virkedager for stykkgods. CO₂ er et estimat per pall på 400 kg (GLEC-faktorer). Eksempeldata.</p>
       </div>
     </div>
     <div class="netv-locs" aria-label="Ramberg-nettverket">
@@ -405,7 +405,7 @@ function check(){
   if(!/^\d{4}$/.test(a)||!/^\d{4}$/.test(b)){ out.textContent=t('Skriv inn to postnumre med fire siffer.','Enter two four-digit postcodes.'); return; }
   const r=rbEstimate(a,b); if(!r){ out.textContent=t('Vi fant ikke det postnummeret. Sjekk sifrene.','We could not find that postcode. Check the digits.'); return; }
   const L=window.LANG==='en'?'en':'no';
-  out.innerHTML=`<b>${r.A[L]}</b> &rarr; <b>${r.B[L]}</b>. ${r.rail?`<span class="rail">${t('Jernbane mulig via ','Rail possible via ')}${r.railNote}.</span>`:t('Bil på fast rute.','Road on a fixed route.')}`;
+  out.innerHTML=`<b>${r.A[L]}</b> &rarr; <b>${r.B[L]}</b>. ${r.rail?`<span class="rail">${t('Jernbane mulig via ','Rail possible via ')}${r.railNote}.</span>`:t('Bil på fast rute.','Road on a fixed route.')}<span class="co2">${rbCO2Text(r)}</span>`;
   scn.textContent=r.days; scl.textContent=r.days===1?t('virkedag','working day'):t('virkedager','working days');
   sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash');
 }

@@ -214,6 +214,20 @@ window.rbEstimate = (a,b) => {
   const railLeg = east(A) ? B : east(B) ? A : null;
   return {A,B,days,rail: !!(railLeg && railLeg.rail), railNote: railLeg && railLeg.railNote};
 };
+/* CO2 ESTIMATE (demo). Rough road km per region from the Eastern Norway hubs, and
+   GLEC-style factors: road truck ~75 g CO2e per tonne-km, Norwegian electric rail ~12 g.
+   Per 400 kg pallet; on rail routes ~85 % of the distance goes by train, the rest by truck. */
+window.RB_KM = {ost:40, drm:110, sor:330, rog:560, vest:470, more:520, trd:500, nord:1150, troms:1650, fin:1950};
+window.rbCO2 = r => {
+  const east = x => x.id==='ost'||x.id==='drm', K = RB_KM;
+  const km = r.A.id===r.B.id ? 60 : (east(r.A)&&east(r.B)) ? 90 : east(r.A) ? K[r.B.id] : east(r.B) ? K[r.A.id] : K[r.A.id]+K[r.B.id];
+  const t = .4, road = km*t*.075, rail = km*t*(.85*.012 + .15*.075);
+  return {km, road:Math.round(road), rail: r.rail ? Math.round(rail) : null};
+};
+window.rbCO2Text = r => { const c = rbCO2(r);
+  return c.rail!=null
+    ? t(`CO₂ per pall: ca. ${c.road} kg med bil, ${c.rail} kg med bane.`,`CO₂ per pallet: about ${c.road} kg by road, ${c.rail} kg by rail.`)
+    : t(`CO₂ per pall: ca. ${c.road} kg med bil.`,`CO₂ per pallet: about ${c.road} kg by road.`); };
 
 /* Build the Norway line SVG into a container. Returns an api to highlight a route. */
 window.rbLine = function(el){
@@ -266,7 +280,8 @@ window.rbChecker = function(root){
       <div class="route">${r.A[L]} <svg style="width:14px;height:14px;vertical-align:-2px"><use href="#i-right"/></svg> ${r.B[L]}</div>
       <div class="pills"><span class="pill"><svg><use href="#i-truck"/></svg>${t('Stykkgods på fast rute','Groupage on fixed route')}</span>
       ${r.rail?`<span class="pill rail"><svg><use href="#i-rail"/></svg>${t('Jernbane mulig via ','Rail possible via ')}${r.railNote}</span>`:''}
-      <span class="pill">${t('Sporing på kollinivå','Parcel-level tracking')}</span></div>`;
+      <span class="pill">${t('Sporing på kollinivå','Parcel-level tracking')}</span></div>
+      <p class="co2"><svg><use href="#i-leaf"/></svg>${rbCO2Text(r)} <small>${t('Estimat for 400 kg, beregnet med GLEC-faktorer.','Estimate for 400 kg, using GLEC factors.')}</small></p>`;
     if(line) line.show(r.A.stop, r.B.stop, r.rail);
   }
   [f,to].forEach(i=>{ i.addEventListener('input', ()=>{ i.value = i.value.replace(/\D/g,'').slice(0,4); if(f.value.length===4 && to.value.length===4) render(); }); });
