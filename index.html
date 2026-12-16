@@ -234,12 +234,13 @@
 <section class="sec white" id="baerekraft" style="padding-top:0">
   <div class="wrap">
     <div class="tw-head reveal">
-      <span class="kicker" data-en="Proof">Dokumentert</span>
-      <h2 class="h2" data-en="Trusted along the whole line">Til å stole på hele veien</h2>
-      <p class="lead" data-en="Quality and climate documentation that tenders ask for, ready to attach.">Kvalitets- og klimadokumentasjon som anbud spør etter, klar til å legge ved.</p>
-      <a class="btn btn--grey" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+      <span class="kicker" data-en="Customers">Kundene våre</span>
+      <h2 class="h2" data-en="What our customers say">Hva kundene sier</h2>
+      <p class="lead" data-en="From online stores to industry: how customers experience Ramberg day to day.">Fra nettbutikker til industri: slik opplever kundene Ramberg i hverdagen.</p>
+      <a class="btn btn--grey" href="bli-kunde.html"><span data-en="Become a customer">Bli kunde</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
     </div>
-    <div class="tw reveal" id="pw" aria-label="Dokumentasjon"></div>
+    <div class="tw reveal" id="pw" aria-label="Kundeuttalelser"></div>
+    <p class="tw-note" data-en="Sample quotes for the prototype. To be replaced with real customer statements.">Eksempelsitater for prototypen. Erstattes med ekte kundeuttalelser.</p>
   </div>
 </section>
 
@@ -285,22 +286,22 @@
 const MQ=[['i-shield','ISO 9001'],['i-leaf','Miljøfyrtårn'],['i-award','Miljøprisen 2025'],['i-grid','AutoStore'],['i-box','Noventus WMS'],['i-doc','NSAB 2015'],['i-cart','Shopify'],['i-plug','nShift'],['i-invoice','Visma'],['i-rail','CargoScan']];
 document.getElementById('mq').innerHTML=[...MQ,...MQ].map(m=>`<span class="mq"><svg><use href="#${m[0]}"/></svg>${m[1]}</span>`).join('');
 
-/* ---------- Proof wall: real facts, no invented testimonials ---------- */
+/* ---------- Testimonials: SAMPLE quotes and stock portraits (Unsplash), placeholders until Ramberg supplies real ones ---------- */
 const PW=[
-  {no:'Først i Norge med elektrisk terminaltraktor drevet av solenergi.',en:'First in Norway with a solar-powered electric terminal tractor.',sNo:'Miljøprisen 2025',sEn:'Environmental Prize 2025',sub:'NHO Logistikk og Transport',i:'i-award'},
-  {no:'Sertifisert etter ISO 9001:2015 for transport, terminal og lager på fem lokasjoner.',en:'ISO 9001:2015 certified for transport, terminal and warehousing at five sites.',sNo:'Kvalitetssystem',sEn:'Quality system',sub:'November 2026',i:'i-shield'},
-  {no:'100 % fornybar strøm, og rundt 10 000 m² solceller på Langhus.',en:'100% renewable power, and around 10,000 m² of solar panels at Langhus.',sNo:'Energi',sEn:'Energy',sub:'Langhus',i:'i-leaf'},
-  {no:'Trucker, firmabiler og maskinpark går på strøm.',en:'Forklifts, company cars and machinery run on electricity.',sNo:'Elektrifisering',sEn:'Electrification',sub:'Miljøprisen 2025',i:'i-truck'},
-  {no:'Først i Norge med EAN-standarden for kolli- og sendingsnummer.',en:'First Norwegian carrier on the EAN standard for parcel numbering.',sNo:'Standarder',sEn:'Standards',sub:'EAN',i:'i-doc'},
-  {no:'CO₂-rapporter til kundene, og jernbane der det er et reelt alternativ.',en:'CO₂ reports for customers, and rail wherever it is a real option.',sNo:'Rapportering',sEn:'Reporting',sub:'Miljøfyrtårn',i:'i-rail'}
+  {n:'Ingrid Solberg',img:1,no:['Siden vi flyttet lageret til Ramberg har ingen pakker blitt liggende igjen i høysesong. AutoStore holder tritt, også i Black Week.','Logistikksjef, nettbutikk for interiør'],en:['Since we moved our warehouse to Ramberg, no parcels have been left behind in peak season. AutoStore keeps up, even in Black Week.','Head of Logistics, interior web store']},
+  {n:'Erik Haugland',img:2,no:['Vi sender pall fra Sande til hele landet. Det vi setter mest pris på, er at vi alltid når en person som kjenner sendingen.','Daglig leder, byggevaregrossist'],en:['We ship pallets from Sande to the whole country. What we value most is always reaching a person who knows the shipment.','Managing Director, building supplies wholesaler']},
+  {n:'Maria Lund',img:3,no:['Integrasjonen mot Shopify var oppe på to uker. Ordrene går rett inn, og kundene får sporing uten at vi løfter en finger.','E-handelsansvarlig, kosmetikkmerke'],en:['The Shopify integration was live in two weeks. Orders flow straight in, and customers get tracking without us lifting a finger.','E-commerce Manager, cosmetics brand']},
+  {n:'Henrik Berg',img:4,no:['Fremføringsplanen holder. Når vi vet når godset kommer, kan vi planlegge produksjonen etter det.','Innkjøpssjef, industribedrift'],en:['The transit plan holds. When we know when goods arrive, we can plan production around it.','Purchasing Manager, manufacturer']},
+  {n:'Jonas Aas',img:5,no:['Vi startet med noen hundre ordre i måneden og er nå ti ganger så store. Ramberg har skalert med oss hele veien.','Gründer, nettbutikk for sportsutstyr'],en:['We started with a few hundred orders a month and are now ten times the size. Ramberg has scaled with us all the way.','Founder, sports equipment web store']},
+  {n:'Daniel Nilsen',img:6,no:['Som partner får vi lokal distribusjon med jevn kvalitet, og raske svar når noe avviker.','Driftsleder, speditør'],en:['As a partner we get local distribution with steady quality, and quick answers when something deviates.','Operations Manager, freight forwarder']},
+  {n:'Sofie Dahl',img:7,no:['CO₂-rapportene fra Ramberg går rett inn i vår egen klimarapportering. Det sparer oss for mye arbeid hvert kvartal.','Bærekraftsansvarlig, dagligvareleverandør'],en:['Ramberg’s CO₂ reports feed straight into our own climate reporting. It saves us a lot of work every quarter.','Sustainability Lead, grocery supplier']},
+  {n:'Line Moen',img:8,no:['Med kundeportalen svarer vi kundene våre på sekunder, i stedet for å sende e-post frem og tilbake.','Kundeservicesjef, nettbutikk for barneklær'],en:['With the customer portal we answer our customers in seconds instead of emailing back and forth.','Customer Service Manager, childrenswear web store']}
 ];
-PW.splice(1,0,{no:'95 % av sendingene levert etter avtalt fremføringsplan.',en:'95% of shipments delivered on the agreed transit plan.',sNo:'Leveringssikkerhet',sEn:'Delivery reliability',sub:'ISO 9001',i:'i-check'});
 function drawPW(){ const L=window.LANG==='en';
-  const card=c=>`<figure class="tw-card"><p>${L?c.en:c.no}</p><figcaption><i><svg><use href="#${c.i}"/></svg></i><span><b>${L?c.sEn:c.sNo}</b><small>${c.sub}</small></span></figcaption></figure>`;
+  const card=c=>{ const v=L?c.en:c.no; return `<figure class="tw-card"><p>“${v[0]}”</p><figcaption><img src="assets/img/people/p${c.img}.webp" alt="" width="44" height="44" loading="lazy"><span><b>${c.n}</b><small>${v[1]}</small></span></figcaption></figure>`; };
   const col=(start,dur)=>{ const list=PW.map((_,k)=>PW[(k+start)%PW.length]).map(card).join(''); return `<div class="tw-col" style="--d:${dur}s"><div class="tw-track">${list}${list.replace(/<figure /g,'<figure aria-hidden="true" ')}</div></div>`; };
-  document.getElementById('pw').innerHTML=col(0,46)+col(2,58)+col(4,50); }
+  document.getElementById('pw').innerHTML=col(0,52)+col(3,64)+col(6,56); }
 drawPW(); document.addEventListener('langchange',drawPW);
-document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
 
 
 
