@@ -1353,3 +1353,19 @@ body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
 /* animated logo video, same visible size as the old logo image */
 .brand{--lh:clamp(24px,1.6vw,30px)}
 .brand-vid{display:block;height:var(--lh);width:calc(var(--lh) * 5.4375);margin-left:calc(var(--lh) * -.4575);margin-right:calc(var(--lh) * -.58);mix-blend-mode:multiply;pointer-events:none}
+/* responsive: grid children may shrink below their content width */
+@media (max-width:900px){
+  .page-hero-split,.fit,.wiz,.kt-form-wrap,.split,.pv-split{grid-template-columns:minmax(0,1fr)}
+  .page-hero-split>*,.fit>*,.wiz>*,.split>*,.pv-split>*,.kt-form-wrap>*{min-width:0}
+}
+@media (max-width:480px){
+  .track-form .btn{padding-left:14px;gap:10px}
+  .track-form input{padding:0 10px}
+  .opts{flex-wrap:wrap}
+}
+.panel,.wiz-main,.wiz-step,form.panel>*{min-width:0}
+.kt-q>span:last-child{min-width:0}.kt-q b{overflow-wrap:anywhere}
+@media (max-width:480px){.opts.big .opt{flex:1 1 100%}.opts.big .opt span{min-width:0}}
+@media (max-width:600px){.opt{max-width:100%;min-width:0}.opt span{display:flex;white-space:normal;max-width:100%}.opts.big .opt{flex:1 1 100%}.opts.big .opt span{min-width:0}}
+@media (max-width:600px){.opt span span{display:block;min-width:0}}
+@media (max-width:1180px){.hero--full .hero-inner{grid-template-columns:minmax(0,1fr)}.hero--full .hero-panel{justify-self:start;width:min(520px,100%)}}
