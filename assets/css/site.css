@@ -932,3 +932,10 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 @media (max-width:900px){.wedge-flag{height:87vw;left:-25vw;top:calc(var(--hdr-h,64px) + 8vh)}}
 @media (max-width:900px){.wedge-flag{height:72vw;left:-14vw;top:calc(var(--hdr-h,64px) + 14vh)}}
 @media (max-width:900px){.wedge-flag{top:calc(var(--hdr-h,64px) + 20vh)}.wedge-copy{bottom:16vh}}
+/* flag centred and smaller, line centred over it */
+.wedge-flag{left:50%;top:calc(50% + 24px);height:min(62%,36vw);transform:translate(-50%,-50%)}
+@media (max-width:900px){.wedge-flag{left:50%;top:50%;height:min(64vw,52vh);transform:translate(-50%,-50%)}}
+.wedge-copy{left:0;right:0;top:50%;bottom:auto;transform:translateY(-50%);text-align:center;padding:0 var(--pad,20px)}
+.wedge-copy p{max-width:18ch;text-shadow:0 2px 24px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6)}
+@media (max-width:900px){.wedge-flag{height:min(86vw,52vh)}}
+@media (max-width:900px){.wedge-flag{height:min(74vw,52vh)}}
