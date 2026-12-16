@@ -1065,3 +1065,9 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .tw-dark .tw-card p{color:#e9e9e9}
 .tw-dark .tw-card b{color:#fff}
 .tw-dark .tw-card small,.tw-dark .tw-note{color:#8a8a8a}
+/* CTA: scroll-driven shrink from full-bleed photo to card */
+.cta-sec.pinned{padding:0!important;height:calc(100vh + 120vh);background:#fff}
+.cta-sec.pinned .cta-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.cta-sec.pinned .wrap{height:100%;position:relative}
+.cta-sec.pinned .ctabox{position:absolute;padding:clamp(16px,1.6vw,30px);will-change:width,height}
+.cta-sec.pinned .ctabox .grid2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}

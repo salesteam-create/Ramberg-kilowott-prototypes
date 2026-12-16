@@ -257,8 +257,8 @@
 </section>
 
 <!-- CTA -->
-<section class="white" style="padding-bottom:clamp(72px,9vw,120px)">
-  <div class="wrap">
+<section class="white cta-sec" style="padding-bottom:clamp(72px,9vw,120px)">
+  <div class="cta-stick"><div class="wrap">
     <div class="ctabox reveal">
       <img loading="lazy" src="assets/img/31531516_web.webp" alt="">
       <div class="grid2">
@@ -275,7 +275,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 </main>
@@ -520,6 +520,30 @@ pinMQ.addEventListener?pinMQ.addEventListener('change',setPin):pinMQ.addListener
 setPin();
 document.addEventListener('langchange',()=>show(cur));
 }
+
+/* ---------- CTA: full-bleed photo shrinks into the card on scroll ---------- */
+(function(){
+  const sec=document.querySelector('.cta-sec'); if(!sec) return;
+  const stick=sec.querySelector('.cta-stick'), box=sec.querySelector('.ctabox'), grid=box.querySelector('.grid2'), wrap=stick.querySelector('.wrap');
+  const mq=matchMedia('(min-width:901px) and (min-height:600px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on=false, P=0, T=0, raf=0, fw=0, fh=0;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, cl=x=>Math.max(0,Math.min(1,x)), lerp=(a,b,t)=>a+(b-a)*t;
+  function measure(){ const cs=getComputedStyle(wrap); fw=wrap.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    const pad=parseFloat(getComputedStyle(box).paddingLeft)||24; grid.style.width=(fw-2*pad)+'px'; fh=grid.offsetHeight+2*pad; }
+  function set(){ const W=stick.clientWidth, H=stick.clientHeight, q=ease(cl(P/.7)), c=cl((P-.58)/.3);
+    const w=lerp(W,fw,q), h=lerp(H,Math.min(fh,H),q);
+    Object.assign(box.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px',borderRadius:lerp(0,22,q)+'px'});
+    grid.style.opacity=c; grid.style.transform=`translate(-50%,calc(-50% + ${(1-c)*28}px))`; grid.style.pointerEvents=c>.5?'auto':'none'; }
+  function target(){ const span=sec.offsetHeight-stick.offsetHeight, top=stick.offsetTop-sec.offsetTop;
+    T=cl(-(sec.getBoundingClientRect().top-stick.getBoundingClientRect().top+top)/Math.max(1,span)); T=cl(-sec.getBoundingClientRect().top/Math.max(1,span)); }
+  function tick(){ P+=(T-P)*.14; if(Math.abs(T-P)<.0005) P=T; set(); raf=P!==T?requestAnimationFrame(tick):0; }
+  function onScroll(){ if(!on) return; target(); if(!raf) raf=requestAnimationFrame(tick); }
+  function mode(){ const want=mq.matches&&!reduce;
+    if(want&&!on){ on=true; sec.classList.add('pinned'); box.classList.remove('reveal'); box.classList.add('in'); measure(); target(); P=T; set(); }
+    else if(!want&&on){ on=false; sec.classList.remove('pinned'); ['width','height','left','top','borderRadius'].forEach(k=>box.style[k]=''); ['width','opacity','transform','pointerEvents'].forEach(k=>grid.style[k]=''); }
+    else if(on){ measure(); target(); P=T; set(); } }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',mode); mq.addEventListener('change',mode); mode();
+})();
 </script>
 </body>
 </html>
