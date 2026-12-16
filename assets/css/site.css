@@ -1388,3 +1388,16 @@ body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
 .ctabox::after{background:linear-gradient(90deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.82) 100%)}
 @media (max-width:900px){.ctabox::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.88) 100%)}}
 .ctacopy h2,.ctacopy p,.ctacopy .kicker{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+/* Mobile menu: tracking field + Bli kunde, and keep the tracking icon in the header */
+.nav-extra{display:none}
+@media (max-width:1080px){
+  .nav.open .nav-extra{display:grid;gap:10px;margin-top:8px;padding:14px 6px 4px;border-top:1px solid var(--line)}
+  .nav-track{display:flex;align-items:center;gap:8px;height:52px;padding:0 5px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .nav-track:focus-within{border-color:var(--ink)}
+  .nav-track>svg{width:16px;height:16px;flex:none;color:#77727c}
+  .nav-track input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+  .nav-track input::placeholder{color:#77727c}
+  .nav-track button{flex:none;height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 14px var(--body);cursor:pointer}
+  .nav.open .nav-extra .btn{justify-content:space-between;width:100%;padding:6px 6px 6px 20px;color:#fff}
+}
+@media (max-width:600px){.head-actions .track-link{display:grid}}

@@ -96,6 +96,15 @@
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       ${mega}
       ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
+      <div class="nav-extra">
+        <form class="nav-track" action="sporing.html" method="get" role="search">
+          <label class="sr-only" for="mb-track" data-en="Track a shipment">Spor sending</label>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="mb-track" name="n" inputmode="numeric" autocomplete="off" placeholder="Sendingsnummer" data-en-ph="Tracking number">
+          <button type="submit" data-en="Track">Spor</button>
+        </form>
+        <a class="btn" href="bli-kunde.html"><span data-en="Become a customer">Bli kunde</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
     </nav>
     <div class="head-actions">
       <form class="track-mini" action="sporing.html" method="get" role="search">
