@@ -943,3 +943,7 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .wedge-flag{transition:opacity .9s var(--ease)}
 .wedge-sticky:has(.wedge-copy.on) .wedge-flag{opacity:.45}
 .wedge-copy p{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+/* pure black for all dark surfaces, to match the truck-wipe sheet */
+:root{--night:#000}
+.dark,.footer,.panel.ink,.line-card,.plan.featured,.trustcard,.wiz-side,.routed,.portal-nav,.wedge-dark{background:var(--night)}
+.panel.ink{border-color:var(--night)}
