@@ -913,3 +913,7 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 @media (min-width:901px){.netv-panel{right:clamp(20px,4vw,72px);top:auto;bottom:clamp(28px,7vh,72px);transform:none;width:min(430px,30vw)}
 .netv-panel .h2{font-size:clamp(30px,2.8vw,44px)}}
 @media (min-width:901px){.netv-panel{right:clamp(20px,3vw,56px);width:min(400px,28vw)}.netv-panel .h2{font-size:clamp(28px,2.6vw,42px)}.netv-form input{width:64px}}
+
+/* network panel on the left */
+@media (min-width:901px){.netv-panel{left:clamp(20px,4vw,80px);right:auto}
+.netv-pin::after{background:linear-gradient(to right,rgba(3,10,22,.78),rgba(3,10,22,.35) 40%,rgba(3,10,22,0) 62%)}}

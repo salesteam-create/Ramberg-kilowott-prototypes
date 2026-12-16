@@ -418,7 +418,7 @@ check();
 (function(){
   const sec=document.querySelector('.netv'); if(!sec) return;
   const pin=sec.querySelector('.netv-pin'), cv=sec.querySelector('.netv-cv'), ctx=cv.getContext('2d'), panel=sec.querySelector('.netv-panel');
-  const N=150, FX=.56, FY=.55, END=.78, frames=new Array(N); let loaded=false, T=0, P=0, raf=0, last=-1;
+  const N=110, FX=.56, FY=.55, END=.78, frames=new Array(N); let loaded=false, T=0, P=0, raf=0, last=-1;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const src=i=>`assets/seq/norway/f${String(i+1).padStart(3,'0')}.webp`;
   function load(){ if(loaded) return; loaded=true;
