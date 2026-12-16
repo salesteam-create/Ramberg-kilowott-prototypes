@@ -1,12 +1,8 @@
 /* Ramberg prototype by Kilowott. Layout system follows the Galvoria reference; colours are Ramberg's (#A90533). */
+@font-face{font-family:"Plus Jakarta Sans";font-display:swap;font-weight:200 800;src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-display:swap;font-weight:200 800;src:url(../fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Stack Sans Text";font-style:normal;font-display:swap;font-weight:200 700;src:url(../fonts/stack-sans-text-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Stack Sans Text";font-style:normal;font-display:swap;font-weight:200 700;src:url(../fonts/stack-sans-text-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:400;src:url(../fonts/sarabun-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:500;src:url(../fonts/sarabun-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:600;src:url(../fonts/sarabun-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:400;src:url(../fonts/sarabun-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:500;src:url(../fonts/sarabun-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:"Sarabun";font-display:swap;font-weight:600;src:url(../fonts/sarabun-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 
 :root{
   --red:#A90533; --red-deep:#82032A; --red-soft:#F7E3E8;
@@ -17,7 +13,7 @@
   --wrap:1100px; --pad:clamp(16px,3vw,24px);
   --ease:cubic-bezier(.22,.7,.12,1);
   --head:"Stack Sans Text","Helvetica Neue",Arial,sans-serif;
-  --body:"Sarabun","Helvetica Neue",Arial,sans-serif;
+  --body:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   --diamond:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 4l3-3 3 3-3 3z' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M7 4h7' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
@@ -1353,3 +1349,4 @@ main h1.display{font-size:clamp(46px,5.4vw,100px)!important;letter-spacing:-.045
 .nav .mega .mg-all-link{padding:0;border-radius:0;background:none}
 @media (max-width:1080px){.mega-svc{grid-template-columns:1fr}}
 .mega-for{border-left:0}.mg-links{border-top:0;padding-top:4px}
+body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
