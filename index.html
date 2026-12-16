@@ -432,7 +432,7 @@ check();
   function nearest(i){ for(let k=0;k<N;k++){ if(frames[i-k]) return frames[i-k]; if(frames[i+k]) return frames[i+k]; } return null; }
   function draw(force){
     const i=want(); if(i===last&&!force) return; const im=nearest(i); if(!im) return; last=i;
-    const W=cv.width, H=cv.height, narrow=W/H<1.1;
+    const W=cv.width, H=cv.height, narrow=W/H<1.1; ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     if(narrow){ /* phone: fit Norway and Svalbard to the width, in the space above the text */
       const s=W*3.2/1600, iw=1600*s, ih=900*s, room=H-panel.offsetHeight-40;
       const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
