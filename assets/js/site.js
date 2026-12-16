@@ -158,7 +158,8 @@
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span data-en="All assignments under <b>NSAB 2015</b>">Alle oppdrag etter <b>NSAB 2015</b></span>
+      <span data-en="B.H. Ramberg AS · Org. no. 987 655 364 · All assignments under <b>NSAB 2015</b> and the Road Freight Contracts Act">B.H. Ramberg AS · Org.nr. 987 655 364 · Alle oppdrag etter <b>NSAB 2015</b> og lov om vegfraktavtaler</span>
+      <span class="ft-legal"><a href="#" data-en="Privacy and cookies">Personvern og cookies</a><a href="https://www.ramberg.no/wp-content/uploads/2026/08/2025-Arsrapport-Apenhetsloven-Ramberg.pdf" data-en="Transparency Act (PDF)">Åpenhetsloven (PDF)</a></span>
       <span data-en="Prototype by <b>KILOWOTT</b>">Prototype av <b>KILOWOTT</b></span>
     </div>
   </div>

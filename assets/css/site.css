@@ -1225,3 +1225,7 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .track-mini button svg{width:14px;height:14px}
 @media (min-width:1361px){.track-mini{display:flex}.head-actions .track-link{display:none}}
 .header .btn{white-space:nowrap}
+.foot-bottom{flex-wrap:wrap;gap:10px 28px}
+.ft-legal{display:inline-flex;gap:18px}
+.ft-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(127,127,127,.5)}
+.ft-legal a:hover{text-decoration-color:currentColor}
