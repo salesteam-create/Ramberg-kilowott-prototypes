@@ -150,6 +150,12 @@
         <p class="netv-note" data-en="Indicative working days for groupage. Sample route data.">Veiledende virkedager for stykkgods. Eksempeldata.</p>
       </div>
     </div>
+    <div class="netv-locs" aria-label="Ramberg-nettverket">
+      <span class="netv-locs-t" data-en="Own terminals">Egne terminaler</span>
+      <div class="locs"><button type="button" class="loc own" data-i="0" data-en="Sande, HQ">Sande, hovedkontor</button><button type="button" class="loc own" data-i="1">Langhus</button><button type="button" class="loc own" data-i="2">Bergen</button><button type="button" class="loc own" data-i="3">Stavanger</button><button type="button" class="loc own" data-i="4">Trondheim</button></div>
+      <span class="netv-locs-t" data-en="Partner terminals">Partnerterminaler</span>
+      <div class="locs"><button type="button" class="loc" data-i="5">Arendal</button><button type="button" class="loc" data-i="6">Notodden</button><button type="button" class="loc" data-i="7">Haugesund</button><button type="button" class="loc" data-i="8">Gjøvik</button><button type="button" class="loc" data-i="9">Førde</button><button type="button" class="loc" data-i="10">Ørsta</button><button type="button" class="loc" data-i="11">Molde</button><button type="button" class="loc" data-i="12">Mo i Rana</button><button type="button" class="loc" data-i="13">Fauske</button><button type="button" class="loc" data-i="14">Kirkenes</button><button type="button" class="loc" data-i="15">Harstad</button><button type="button" class="loc" data-i="16">Lakselv</button><button type="button" class="loc" data-i="17">Tromsø</button></div>
+    </div>
   </div>
 </section>
 
@@ -420,7 +426,9 @@ check();
 /* ---------- Network: scroll scrubs a frame sequence, content appears at the end ---------- */
 (function(){
   const sec=document.querySelector('.netv'); if(!sec) return;
-  const pin=sec.querySelector('.netv-pin'), cv=sec.querySelector('.netv-cv'), ctx=cv.getContext('2d'), panel=sec.querySelector('.netv-panel');
+  const pin=sec.querySelector('.netv-pin'), cv=sec.querySelector('.netv-cv'), ctx=cv.getContext('2d'), panel=sec.querySelector('.netv-panel'), locs=sec.querySelector('.netv-locs');
+  /* Ramberg network: [name, own terminal, x, y] in final-frame pixels (1600x900), aligned to ramberg.no's network map */
+  const PINS=[["Sande", 1, 770.6, 591.5], ["Langhus", 1, 781.2, 589.5], ["Bergen", 1, 699.6, 575.3], ["Stavanger", 1, 702.1, 597.2], ["Trondheim", 1, 770.3, 535.9], ["Arendal", 0, 747.1, 606.4], ["Notodden", 0, 760.6, 593.0], ["Haugesund", 0, 699.9, 592.5], ["Gjøvik", 0, 779.5, 575.0], ["Førde", 0, 717.3, 561.4], ["Ørsta", 0, 708.0, 549.3], ["Molde", 0, 722.7, 545.0], ["Mo i Rana", 0, 828, 478], ["Fauske", 0, 850, 462], ["Kirkenes", 0, 1040, 448], ["Harstad", 0, 884, 446], ["Lakselv", 0, 984, 440], ["Tromsø", 0, 920, 437]]; let HL=-1;
   const N=110, FX=.56, FY=.55, END=.78, frames=new Array(N); let loaded=false, T=0, P=0, raf=0, last=-1;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const src=i=>`assets/seq/norway/f${String(i+1).padStart(3,'0')}.webp`;
@@ -437,14 +445,35 @@ check();
       const s=W*3.2/1600, iw=1600*s, ih=900*s, room=H-panel.offsetHeight-40;
       const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
       ctx.fillStyle='#030c1a'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,W*.5-FX*iw,oy,iw,ih);
-      const g=ctx.createLinearGradient(0,b-H*.22,0,b); g.addColorStop(0,'rgba(3,12,26,0)'); g.addColorStop(1,'#030c1a'); ctx.fillStyle=g; ctx.fillRect(0,b-H*.22,W,H*.22+1); return; }
+      const g=ctx.createLinearGradient(0,b-H*.22,0,b); g.addColorStop(0,'rgba(3,12,26,0)'); g.addColorStop(1,'#030c1a'); ctx.fillStyle=g; ctx.fillRect(0,b-H*.22,W,H*.22+1);
+      pins(W*.5-FX*iw,oy,s); return; }
     const s=Math.max(W/1434,H/900), iw=1600*s, ih=900*s;   /* map edge to edge (map art spans x 83-1516 of 1600) */
     ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
+    pins((W-iw)/2,(H-ih)/2,s);
   }
+  /* pins fade in once the camera has settled on the last frame */
+  function pins(ox,oy,s){
+    const a=reduce?1:Math.min(1,Math.max(0,(P-END*.93)/(END*.07))); if(a<=0) return;
+    const d=cv.width/Math.max(1,pin.clientWidth), k=Math.max(.75,Math.min(1.25,s*1.1));
+    ctx.save(); ctx.globalAlpha=a;
+    PINS.forEach((p,i)=>{ if(p[1]) return; const x=ox+p[2]*s,y=oy+p[3]*s; ctx.beginPath(); ctx.arc(x,y,(3.2*k+3)*d,0,7); ctx.fillStyle='rgba(3,12,26,.8)'; ctx.fill(); dot(x,y,3.2*d*k,'#f2f5f9','rgba(255,255,255,.35)',i); });
+    PINS.forEach((p,i)=>{ if(!p[1]) return; const x=ox+p[2]*s,y=oy+p[3]*s;
+      ctx.beginPath(); ctx.arc(x,y,(5.2*k+4.2)*d,0,7); ctx.fillStyle='rgba(3,12,26,.85)'; ctx.fill();
+      dot(x,y,5.2*d*k,'#e0143f','#fff',i); });
+    if(HL>-1){ const p=PINS[HL], x=ox+p[2]*s, y=oy+p[3]*s, f=12*d;
+      ctx.beginPath(); ctx.arc(x,y,(p[1]?15:10)*d*k,0,7); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5*d; ctx.stroke();
+      ctx.font=`600 ${f}px system-ui,sans-serif`; const t=p[0].toUpperCase(), tw=ctx.measureText(t).width, px=x+14*d*k, py=y-f*1.9;
+      ctx.fillStyle='rgba(8,16,30,.9)'; ctx.beginPath(); ctx.roundRect(px,py,tw+18*d,f*1.9,6*d); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.textBaseline='middle'; ctx.fillText(t,px+9*d,py+f*.95); }
+    ctx.restore();
+  }
+  function dot(x,y,r,fill,ring,i){ ctx.beginPath(); ctx.arc(x,y,r+1.6*(cv.width/Math.max(1,pin.clientWidth)),0,7); ctx.fillStyle=ring; ctx.fill(); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=fill; ctx.fill(); }
   function target(){ const r=sec.getBoundingClientRect(); T=Math.min(1,Math.max(0,-r.top/Math.max(1,sec.offsetHeight-pin.offsetHeight))); if(!raf) raf=requestAnimationFrame(tick); }
-  function tick(){ P+=(T-P)*.12; if(Math.abs(T-P)<.0004) P=T; draw(); panel.classList.toggle('on', reduce||P>END*.84); raf=P===T?0:requestAnimationFrame(tick); }
+  function tick(){ P+=(T-P)*.12; if(Math.abs(T-P)<.0004) P=T; draw(P>END*.9); const on=reduce||P>END*.84; panel.classList.toggle('on', on); if(locs) locs.classList.toggle('on', on); raf=P===T?0:requestAnimationFrame(tick); }
   if('IntersectionObserver' in window) new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) load(); },{rootMargin:'150% 0px'}).observe(sec); else load();
   if(reduce) sec.classList.add('netv-static');
+  if(locs) locs.querySelectorAll('.loc').forEach(b=>{ const on=()=>{ HL=+b.dataset.i; draw(true); }, off=()=>{ HL=-1; draw(true); };
+    b.addEventListener('mouseenter',on); b.addEventListener('focus',on); b.addEventListener('mouseleave',off); b.addEventListener('blur',off); b.addEventListener('click',on); });
   addEventListener('scroll',target,{passive:true}); addEventListener('resize',size); size(); target();
 })();
 

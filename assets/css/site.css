@@ -1002,3 +1002,18 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .netv-form .btn{--bh:48px}
 .ft-hero .subscribe .btn,.subscribe .btn{--bh:46px;padding:5px 5px 5px 20px;min-height:var(--bh)}
 .plan .btn{padding:11px 20px}
+/* network: location chips, right corner */
+.netv-locs{position:absolute;z-index:1;right:clamp(20px,3.4vw,64px);top:50%;transform:translateY(-50%);width:min(360px,25vw);color:#fff;pointer-events:none}
+.netv-locs>*{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .7s var(--ease),transform .8s var(--ease),filter .7s var(--ease)}
+.netv-locs.on{pointer-events:auto}.netv-locs.on>*{opacity:1;transform:none;filter:none}
+.netv-locs.on>*:nth-child(2){transition-delay:.08s}.netv-locs.on>*:nth-child(3){transition-delay:.16s}.netv-locs.on>*:nth-child(4){transition-delay:.24s}
+.netv-locs-t{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0 0 10px}
+.netv-locs .locs+.netv-locs-t{margin-top:22px}
+.netv-locs .locs{display:flex;flex-wrap:wrap;gap:6px}
+.loc{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(16,24,38,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#e8edf3;font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:default;transition:background .2s,border-color .2s,color .2s}
+.loc::before{content:"";width:7px;height:7px;border-radius:50%;background:#e9eef5;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.loc.own::before{background:#d3103f;box-shadow:0 0 0 2px rgba(211,16,63,.3)}
+.loc:hover,.loc:focus-visible{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;outline:none}
+@media (max-width:900px){.netv-locs{display:none}}
+@media (min-width:901px) and (max-width:1180px){.netv-locs{width:min(300px,26vw)}.loc{padding:6px 9px;font-size:10.5px}}
+@media (min-width:901px){.netv-locs{top:auto;bottom:clamp(40px,12vh,120px);transform:none}}
