@@ -1050,3 +1050,5 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 @media (min-width:901px){.netv-panel{left:var(--gut)}.netv-locs{right:var(--gut)}}
 .tw{max-width:none}
 .hero:not(.hero--full)>.wrap-wide{padding-left:var(--gut);padding-right:var(--gut)}
+/* Process: photo frame matches the text card */
+@media (min-width:901px){.proc{grid-template-columns:1fr auto 1fr}.proc-photo{aspect-ratio:1.33/1}}
