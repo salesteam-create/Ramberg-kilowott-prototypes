@@ -92,7 +92,7 @@
 <a class="skip" href="#main" data-en="Skip to content">Hopp til innhold</a>
 <header class="header" id="top">
   <div class="wrap-wide">
-    <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><img src="${IMG}logo-reg.png" alt="Ramberg" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'Ramberg'}))"></a>
+    <a class="brand" href="index.html" aria-label="Ramberg, forsiden"><video class="brand-vid" muted playsinline autoplay preload="auto" poster="assets/img/logo-anim-poster.webp" aria-hidden="true"><source src="assets/video/logo-anim.mp4" type="video/mp4"></video></a>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       ${mega}
       ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
@@ -191,6 +191,11 @@
   /* mobile menu */
   const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+
+  /* animated logo: plays once, replays on hover */
+  { const lv=document.querySelector('.brand-vid');
+    if(lv){ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ lv.removeAttribute('autoplay'); lv.pause(); }
+      else { lv.play().catch(()=>{}); lv.closest('.brand').addEventListener('mouseenter',()=>{ if(lv.ended||lv.currentTime>lv.duration-.05){ lv.currentTime=0; lv.play().catch(()=>{}); } }); } } }
 
   /* services mega menu */
   { const dd=document.querySelector('.nav-dd'), trig=dd.querySelector('.nav-trig');

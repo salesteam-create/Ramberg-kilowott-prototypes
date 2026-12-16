@@ -1350,3 +1350,6 @@ main h1.display{font-size:clamp(46px,5.4vw,100px)!important;letter-spacing:-.045
 @media (max-width:1080px){.mega-svc{grid-template-columns:1fr}}
 .mega-for{border-left:0}.mg-links{border-top:0;padding-top:4px}
 body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
+/* animated logo video, same visible size as the old logo image */
+.brand{--lh:clamp(24px,1.6vw,30px)}
+.brand-vid{display:block;height:var(--lh);width:calc(var(--lh) * 5.4375);margin-left:calc(var(--lh) * -.4575);margin-right:calc(var(--lh) * -.58);mix-blend-mode:multiply;pointer-events:none}
