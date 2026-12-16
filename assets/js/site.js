@@ -92,6 +92,11 @@
       ${navItems.map(n=>`<a href="${n[0]}" data-en="${n[2]}" ${page===n[3]?'aria-current="page"':''}>${n[1]}</a>`).join('')}
     </nav>
     <div class="head-actions">
+      <form class="track-mini" action="sporing.html" method="get" role="search">
+        <label class="sr-only" for="hd-track" data-en="Track a shipment">Spor sending</label>
+        <input id="hd-track" name="n" inputmode="numeric" autocomplete="off" placeholder="Spor sending" data-en-ph="Track shipment">
+        <button type="submit" aria-label="Spor"><svg><use href="#i-search"/></svg></button>
+      </form>
       <a class="track-link" href="sporing.html" title="Sporing"><svg><use href="#i-search"/></svg><span data-en="Track">Sporing</span></a>
       <div class="lang" role="group" aria-label="Språk / Language">
         <button type="button" data-lang="no" aria-pressed="true">NO</button>

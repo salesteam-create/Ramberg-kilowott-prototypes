@@ -67,6 +67,7 @@
       <ol class="timeline">${ev.map(x=>`<li class="${x[0]}"><span class="dt">${x[0]==='done'?'<svg><use href="#i-check"/></svg>':''}</span><div><b>${x[1]}</b><span>${x[2]}</span></div><time>${x[3]}</time></li>`).join('')}</ol>
       <p class="note">${t('Demodata i prototypen.','Demo data in the prototype.')}</p>`;
   }
+  { const q=new URLSearchParams(location.search).get('n'); if(q) document.getElementById('tn').value=q; }
   f.addEventListener('submit',ev=>{ev.preventDefault();run();}); document.addEventListener('langchange',run); run();
 })();
 </script>

@@ -1215,3 +1215,13 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .nav .mega .mg-links a{border-radius:999px;padding:8px 14px;font-size:13.5px}
 .nav .mega .mega-feat{border-radius:16px;padding:0}
 .nav .mega-feat:hover{background:none}
+/* header quick-track field */
+.track-mini{display:none;align-items:center;height:42px;width:clamp(170px,13vw,230px);border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 4px 0 16px;transition:border-color .25s,width .35s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.track-mini:focus-within{border-color:var(--ink);width:clamp(220px,16vw,280px);box-shadow:0 6px 20px -10px rgba(0,0,0,.25)}
+.track-mini input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--ink)}
+.track-mini input::placeholder{color:#77727c}
+.track-mini button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.track-mini button:hover{background:var(--red)}
+.track-mini button svg{width:14px;height:14px}
+@media (min-width:1361px){.track-mini{display:flex}.head-actions .track-link{display:none}}
+.header .btn{white-space:nowrap}
