@@ -861,3 +861,9 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 
 /* logo marquee: no borders, even spacing */
 .marquee{border:0;margin-top:0}
+
+/* wedge line: centred, larger, soft spawn */
+.wedge-copy{top:50%;bottom:auto;transform:translateY(-50%);padding:0 var(--pad,20px);opacity:1;transition:none}
+.wedge-copy p{font-size:clamp(28px,4.4vw,64px);line-height:1.08;letter-spacing:-.035em;max-width:18ch;text-wrap:balance;opacity:0;filter:blur(10px);transform:translateY(18px) scale(.97);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .9s var(--ease)}
+.wedge-copy.on p{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.wedge-copy p{opacity:1;filter:none;transform:none}}
