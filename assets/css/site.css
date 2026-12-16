@@ -993,3 +993,12 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .foot-top .ft-pills a{color:#000}
 .foot-top .ft-pills a:hover{color:#fff}
 .ft-hero .subscribe{margin-top:0}
+/* ---------- Button rhythm: arrow dot inset equally (5px) on top, right, bottom ---------- */
+.btn{--bh:clamp(44px,2.8vw,50px);min-height:var(--bh);padding:5px 5px 5px clamp(20px,1.4vw,24px);gap:clamp(12px,.9vw,16px);line-height:1}
+.btn .dot{width:calc(var(--bh) - 10px);height:calc(var(--bh) - 10px);flex:none}
+.btn .dot svg{width:13px;height:13px}
+.btn:not(:has(.dot)){padding:5px clamp(20px,1.4vw,24px)}
+.header .btn{--bh:40px;padding:5px 5px 5px 18px;gap:12px}
+.netv-form .btn{--bh:48px}
+.ft-hero .subscribe .btn,.subscribe .btn{--bh:46px;padding:5px 5px 5px 20px;min-height:var(--bh)}
+.plan .btn{padding:11px 20px}
