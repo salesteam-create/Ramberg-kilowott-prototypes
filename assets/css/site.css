@@ -723,3 +723,7 @@ section{position:relative}
 .proc-sec.pinned .proc{margin-top:clamp(24px,5vh,72px)}
 .proc-sec.pinned .proc-card,.proc-sec.pinned .proc-photo{max-height:min(calc(100vh - var(--hdr,0px) - 300px),560px)}
 .proc-sec.pinned .h2{font-size:clamp(28px,min(3.25vw,6vh),62px)}
+
+/* Buttons that turn dark red on hover get white text */
+.btn:not(.btn--light):not(.btn--grey):not(.btn--ghost):hover{color:#fff}
+.btn{transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
