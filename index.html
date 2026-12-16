@@ -130,27 +130,23 @@
   </div>
 </section>
 
-<!-- NETWORK: Norway map + delivery checker -->
-<section class="sec white" id="nettverk">
-  <div class="wrap netw">
-    <div class="reveal">
+<!-- NETWORK: scroll-driven map film + delivery checker -->
+<section class="netv" id="nettverk">
+  <div class="netv-pin">
+    <canvas class="netv-cv" aria-hidden="true"></canvas>
+    <div class="netv-panel">
       <span class="kicker" data-en="Our network">Nettverket</span>
       <h2 class="h2" data-en="Connected to every corner of Norway">Koblet til hele Norge</h2>
-      <p class="lead" data-en="Five own terminals and local partners carry your goods on fixed routes, with rail where it beats the road. Check how long your route takes.">Fem egne terminaler og lokale partnere kjører godset ditt på faste ruter, med jernbane der det slår veien. Sjekk hvor lang tid din rute tar.</p>
-      <form class="checkbar" id="cb" novalidate>
-        <label for="cb-from" data-en="From">Fra</label><input id="cb-from" inputmode="numeric" maxlength="4" value="3070">
-        <svg class="arrow"><use href="#i-right"/></svg>
-        <label for="cb-to" data-en="To">Til</label><input id="cb-to" inputmode="numeric" maxlength="4" value="9008">
+      <p class="netv-lead" data-en="Five own terminals and local partners. See how long your route takes.">Fem egne terminaler og lokale partnere. Se hvor lang tid din rute tar.</p>
+      <form class="netv-form" id="cb" novalidate>
+        <label><span data-en="From">Fra</span><input id="cb-from" inputmode="numeric" maxlength="4" value="3070" aria-label="Fra postnummer"></label>
+        <svg class="arrow" aria-hidden="true"><use href="#i-right"/></svg>
+        <label><span data-en="To">Til</span><input id="cb-to" inputmode="numeric" maxlength="4" value="9008" aria-label="Til postnummer"></label>
         <button class="btn" type="submit"><span data-en="Check">Sjekk</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></button>
       </form>
-      <p class="check-out" id="cb-out" aria-live="polite"></p>
-      <div class="thumb-wrap">
-        <div class="thumb" id="thumb"><img src="assets/img/norway-forest-road.webp" alt="Vei gjennom norsk skog sett ovenfra" loading="lazy"></div>
-        <div class="statcard" id="sc"><b id="sc-n">5</b><span id="sc-l">Egne terminaler</span></div>
-      </div>
-      <p class="note" data-en="Indicative working days for groupage. Prototype uses sample route data.">Veiledende virkedager for stykkgods. Prototypen bruker eksempeldata.</p>
+      <div class="netv-res" id="sc"><b id="sc-n">3</b><div><span id="sc-l">virkedager</span><p id="cb-out" aria-live="polite"></p></div></div>
+      <p class="netv-note" data-en="Indicative working days for groupage. Sample route data.">Veiledende virkedager for stykkgods. Eksempeldata.</p>
     </div>
-    <div class="reveal"><svg class="nmap" id="nmap" role="img" aria-label="Kart over Norge med Rambergs terminaler"></svg></div>
   </div>
 </section>
 
@@ -398,26 +394,7 @@ function wDraw(p){
 function wTick(){ wP+=(wT-wP)*0.08; if(Math.abs(wT-wP)<0.0005) wP=wT; wDraw(wP); wRaf=wP===wT?0:requestAnimationFrame(wTick); }
 if(!rm){ addEventListener('scroll',wTarget,{passive:true}); addEventListener('resize',()=>wDraw(wP)); wTarget(); wP=wT; wDraw(wP); } else { truck.style.display='none'; }
 
-/* ---------- Norway hex map ---------- */
-const NO=[[7.05,57.98],[8.0,58.15],[8.77,58.46],[9.6,58.9],[10.0,59.03],[10.5,59.3],[10.95,59.18],[11.4,59.1],[11.8,59.6],[12.0,59.9],[12.5,60.4],[12.3,61.0],[12.8,61.7],[12.2,62.3],[12.1,63.0],[12.0,63.5],[13.9,64.0],[14.0,64.5],[13.7,64.6],[14.5,65.3],[15.5,66.2],[16.0,67.0],[17.0,68.0],[18.0,68.5],[19.9,68.4],[20.4,69.0],[21.0,69.0],[22.0,68.7],[23.0,68.7],[24.0,68.8],[25.0,68.9],[25.8,69.5],[26.5,69.9],[28.0,69.9],[29.0,69.6],[29.4,69.7],[31.0,69.8],[30.8,70.3],[29.0,70.6],[28.0,71.0],[26.0,71.1],[25.7,71.15],[24.0,70.9],[22.0,70.6],[21.0,70.2],[19.0,70.1],[18.0,69.8],[17.0,69.3],[16.0,68.8],[15.0,68.4],[14.0,68.0],[14.5,67.5],[13.5,67.2],[13.0,66.5],[12.5,66.0],[12.2,65.5],[11.5,64.9],[10.7,64.5],[9.9,64.0],[8.8,63.5],[7.8,63.1],[6.5,62.6],[5.5,62.2],[5.0,61.6],[4.9,61.0],[5.0,60.4],[5.2,59.8],[5.3,59.3],[5.6,58.9],[5.6,58.6],[6.2,58.2]];
-const K=Math.cos(64*Math.PI/180), S=40, LON0=4.3, LAT0=71.5;
-const P=([lo,la])=>[(lo-LON0)*K*S,(LAT0-la)*S];
-const poly=NO.map(P);
-const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
-const Wm=(31.4-LON0)*K*S, Hm=(LAT0-57.7)*S, step=9.2, hr=4.1;
-let hx='';
-for(let row=0,y=0;y<Hm;row++,y+=step*0.866){ for(let x=(row%2?step/2:0);x<Wm;x+=step){ if(inside(x,y)){ let pts='';for(let k=0;k<6;k++){const an=Math.PI/180*(60*k+30);pts+=(x+hr*Math.cos(an)).toFixed(1)+','+(y+hr*Math.sin(an)).toFixed(1)+' ';} hx+=`<polygon class="hx" points="${pts}"/>`; } } }
-const TERM=[['Langhus',10.85,59.77,1],['Sande',10.2,59.6,1],['Bergen',5.32,60.39,1],['Stavanger',5.73,58.85,1],['Trondheim',10.4,63.43,1],['Tana',28.2,70.2,0],['Arendal',8.77,58.46,0],['Bodø',14.4,67.28,0],['Tromsø',18.95,69.65,0]];
-const pin=(x,y,big)=>`<g class="pin ${big?'':'dim'}" transform="translate(${x-7} ${y-18})"><g class="pb"><path d="M7 0C3.1 0 0 3.1 0 7c0 5.2 7 11 7 11s7-5.8 7-11c0-3.9-3.1-7-7-7z"/><circle cx="7" cy="7" r="2.6" fill="#fff"/></g></g>`;
-const map=document.getElementById('nmap');
-map.setAttribute('viewBox',`-78 -14 ${Wm+92} ${Hm+28}`);
-let pins='', lbls='';
-TERM.forEach(([n,lo,la,big])=>{ const[x,y]=P([lo,la]); pins+=pin(x,y,big);
-  if(big||n==='Tana'||n==='Arendal'){ const right=lo>9&&n!=='Sande'; const dy=n==='Sande'?14:(n==='Langhus'?-4:4); lbls+=`<text class="lbl" x="${right?x+10:x-10}" y="${y+dy}" text-anchor="${right?'start':'end'}">${n}</text>`; } });
-map.innerHTML=hx+`<path class="route" id="rt" d=""/>`+pins+lbls+`<g id="rp"></g>`;
-map.querySelectorAll('.pin .pb').forEach((g,i)=>g.style.animationDelay=(0.15+i*0.08)+'s');
-
-/* ---------- Checker drawn on the map ---------- */
+/* ---------- Delivery checker ---------- */
 const RC={ost:[10.85,59.77],drm:[10.2,59.6],sor:[8.0,58.15],rog:[5.73,58.95],vest:[5.32,60.39],more:[6.15,62.47],trd:[10.4,63.43],nord:[14.4,67.28],troms:[18.95,69.65],fin:[25.0,70.3]};
 const cbf=document.getElementById('cb-from'), cbt=document.getElementById('cb-to'), out=document.getElementById('cb-out');
 const scn=document.getElementById('sc-n'), scl=document.getElementById('sc-l'), sc=document.getElementById('sc');
@@ -429,16 +406,45 @@ function check(){
   out.innerHTML=`<b>${r.A[L]}</b> &rarr; <b>${r.B[L]}</b>. ${r.rail?`<span class="rail">${t('Jernbane mulig via ','Rail possible via ')}${r.railNote}.</span>`:t('Bil på fast rute.','Road on a fixed route.')}`;
   scn.textContent=r.days; scl.textContent=r.days===1?t('virkedag','working day'):t('virkedager','working days');
   sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash');
-  const [x1,y1]=P(RC[r.A.id]), [x2,y2]=P(RC[r.B.id]);
-  const mx=(x1+x2)/2+(y2-y1)*0.25, my=(y1+y2)/2-(x2-x1)*0.25;
-  const rt=document.getElementById('rt'); rt.setAttribute('d',`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`); rt.classList.add('show');
-  document.getElementById('rp').innerHTML=`<circle cx="${x1}" cy="${y1}" r="6" fill="#191919" stroke="#fff" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="6" fill="#A90533" stroke="#fff" stroke-width="2"/>`;
 }
 [cbf,cbt].forEach(i=>i.addEventListener('input',()=>{ i.value=i.value.replace(/\D/g,'').slice(0,4); if(cbf.value.length===4&&cbt.value.length===4) check(); }));
 document.getElementById('cb').addEventListener('submit',e=>{e.preventDefault();check();});
 document.addEventListener('langchange',check);
 check();
 
+
+
+/* ---------- Network: scroll scrubs a frame sequence, content appears at the end ---------- */
+(function(){
+  const sec=document.querySelector('.netv'); if(!sec) return;
+  const pin=sec.querySelector('.netv-pin'), cv=sec.querySelector('.netv-cv'), ctx=cv.getContext('2d'), panel=sec.querySelector('.netv-panel');
+  const N=150, FX=.56, FY=.55, END=.78, frames=new Array(N); let loaded=false, T=0, P=0, raf=0, last=-1;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src=i=>`assets/seq/norway/f${String(i+1).padStart(3,'0')}.webp`;
+  function load(){ if(loaded) return; loaded=true;
+    const order=[0,N-1]; for(let s=64;s>=1;s=s>>1) for(let i=0;i<N;i+=s) if(!order.includes(i)) order.push(i);
+    order.forEach(i=>{ const im=new Image(); im.decoding='async'; im.onload=()=>{ frames[i]=im; if(Math.abs(i-want())<3) draw(true); }; im.src=src(i); }); }
+  const want=()=>reduce?N-1:Math.round(Math.min(1,P/END)*(N-1));
+  function size(){ const r=pin.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1); cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); last=-1; draw(true); }
+  function nearest(i){ for(let k=0;k<N;k++){ if(frames[i-k]) return frames[i-k]; if(frames[i+k]) return frames[i+k]; } return null; }
+  function draw(force){
+    const i=want(); if(i===last&&!force) return; const im=nearest(i); if(!im) return; last=i;
+    const W=cv.width, H=cv.height, narrow=W/H<1.1;
+    if(narrow){ /* phone: fit Norway and Svalbard to the width, in the space above the text */
+      const s=W*3.2/1600, iw=1600*s, ih=900*s, room=H-panel.offsetHeight-40;
+      const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
+      ctx.fillStyle='#030c1a'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,W*.5-FX*iw,oy,iw,ih);
+      const g=ctx.createLinearGradient(0,b-H*.22,0,b); g.addColorStop(0,'rgba(3,12,26,0)'); g.addColorStop(1,'#030c1a'); ctx.fillStyle=g; ctx.fillRect(0,b-H*.22,W,H*.22+1); return; }
+    const s=Math.max(W/1600,H/900)*1.3, iw=1600*s, ih=900*s;
+    let ox=W*.32-FX*iw, oy=H*.5-FY*ih; ox=Math.min(0,Math.max(W-iw,ox)); oy=Math.min(0,Math.max(H-ih,oy));
+    ctx.drawImage(im,ox,oy,iw,ih);
+  }
+  function target(){ const r=sec.getBoundingClientRect(); T=Math.min(1,Math.max(0,-r.top/Math.max(1,sec.offsetHeight-pin.offsetHeight))); if(!raf) raf=requestAnimationFrame(tick); }
+  function tick(){ P+=(T-P)*.12; if(Math.abs(T-P)<.0004) P=T; draw(); panel.classList.toggle('on', reduce||P>END+.02); raf=P===T?0:requestAnimationFrame(tick); }
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) load(); },{rootMargin:'150% 0px'}).observe(sec); else load();
+  if(reduce) sec.classList.add('netv-static');
+  addEventListener('scroll',target,{passive:true}); addEventListener('resize',size); size(); target();
+})();
 
 /* ---------- Process stepper ---------- */
 const STP=[
