@@ -947,3 +947,18 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 :root{--night:#000}
 .dark,.footer,.panel.ink,.line-card,.plan.featured,.trustcard,.wiz-side,.routed,.portal-nav,.wedge-dark{background:var(--night)}
 .panel.ink{border-color:var(--night)}
+/* network panel: organised checker card */
+.netv-lead{margin:14px 0 22px}
+.netv-card{background:rgba(6,20,38,.55);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.netv-card-t{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:14px}
+.netv-form{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px 10px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.netv-form label.fld{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;font-size:12px;color:rgba(255,255,255,.65)}
+.netv-form input,.netv-form label.fld input{width:100%;height:48px;border-radius:12px;background:rgba(255,255,255,.96);text-align:left;padding:0 14px;font:600 17px var(--body);color:#0b1424;letter-spacing:.04em}
+.netv-form .arrow{width:16px;height:16px;margin-bottom:16px;color:rgba(255,255,255,.55)}
+.netv-form .btn{grid-column:1/-1;margin:0;width:100%;justify-content:space-between;min-height:48px}
+.netv-res{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);gap:16px;align-items:center}
+.netv-res b{font-size:clamp(48px,4vw,64px)}
+.netv-res span{font-size:14px}
+.netv-note{margin:14px 0 0;font-size:11.5px}
+@media (min-width:901px){.netv-panel{top:50%;bottom:auto;transform:translateY(-50%);width:min(420px,32vw)}}
+@media (max-width:900px){.netv-card{padding:16px}.netv-lead{margin:8px 0 14px}.netv-res{margin-top:14px;padding-top:12px}.netv-res b{font-size:48px}}
