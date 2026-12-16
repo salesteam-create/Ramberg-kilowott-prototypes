@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spor sending | Ramberg</title>
+<meta name="description" content="Spor sendingen din med sendingsnummer eller kollinummer.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="track">
+<main id="main">
+<section class="page-hero" style="padding-bottom:28px">
+  <div class="wrap">
+    <span class="kicker" data-en="Tracking">Sporing</span>
+    <h1 class="display" style="font-size:clamp(44px,7.4vw,108px)" data-en="Where is it now?">Hvor er den nå?</h1>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap fit">
+    <div class="track-box">
+      <form class="track-form" id="tf">
+        <label class="sr-only" for="tn">Sendingsnummer eller kollinummer</label>
+        <input id="tn" placeholder="Sendings- eller kollinummer" data-en-ph="Consignment or parcel number" value="70 7085 4417 2202" autocomplete="off">
+        <button class="btn" type="submit"><span data-en="Track">Spor</span><span class="dot"><svg><use href="#i-search"/></svg></span></button>
+      </form>
+      <p class="err" id="terr" role="alert" style="margin:12px 6px 0"></p>
+      <div id="tres"></div>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="panel ink">
+        <span class="kicker" style="color:#F0A3B6" data-en="Receiving goods regularly?">Tar dere jevnlig imot gods?</span>
+        <h2 class="h3" data-en="Send with the network that just delivered to you">Send med nettverket som nettopp leverte til deg</h2>
+        <p class="small" style="margin:10px 0 22px" data-en="Same fixed routes, same parcel tracking, and a named team leader for your account.">Samme faste ruter, samme kollisporing, og en fast teamleder for avtalen din.</p>
+        <a class="btn" href="bli-kunde.html"><span data-en="Become a customer">Bli kunde</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:19px" data-en="More detail for customers">Mer detaljer for kunder</h2>
+        <ul class="ticks" style="font-size:15px;margin-top:14px">
+          <li><svg><use href="#i-check"/></svg><span data-en="Photos of the goods">Bilder av godset</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-en="Full signature and tracking log">Full signatur og sporingslogg</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-en="Claims and their status">Reklamasjoner og status</span></li>
+        </ul>
+        <a class="btn btn--ghost" style="margin-top:20px" href="https://portal.ramberg.no/"><span data-en="Log in to the portal">Logg inn i Kundeportalen</span><span class="dot"><svg><use href="#i-user"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){
+  const f=document.getElementById('tf'), r=document.getElementById('tres'), e=document.getElementById('terr');
+  function run(){
+    const v=document.getElementById('tn').value.replace(/\s/g,''); e.textContent='';
+    if(!/^\d{8,20}$/.test(v)){ r.innerHTML=''; e.textContent=t('Et sendings- eller kollinummer har 8 til 20 siffer. Sjekk fraktbrevet eller etiketten.','A consignment or parcel number has 8 to 20 digits. Check the waybill or label.'); return; }
+    const ev=[
+      ['done',t('Hentet hos avsender','Collected from sender'),'Sande','15.12 09:42'],
+      ['done',t('Ankommet terminal','Arrived at terminal'),'Langhus','15.12 14:10'],
+      ['done',t('På linjebil mot Bergen','On line truck to Bergen'),t('Natt-rute','Night route'),'15.12 21:35'],
+      ['now',t('Ankommet terminal, lastes for utkjøring','At terminal, loading for delivery'),'Bergen, Blomsterdalen','16.12 06:20'],
+      ['',t('Levert til mottaker','Delivered to receiver'),t('Forventet i dag','Expected today'),'']
+    ];
+    r.innerHTML=`<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:18px;background:var(--paper);border-radius:14px">
+      <div><span class="small">${t('Sending','Consignment')}</span><br><b>${document.getElementById('tn').value}</b></div>
+      <div><span class="small">${t('Kolli','Parcels')}</span><br><b>1</b></div>
+      <div><span class="small">${t('Forventet levering','Expected delivery')}</span><br><b>${t('I dag, 16. desember','Today, 16 December')}</b></div></div>
+      <ol class="timeline">${ev.map(x=>`<li class="${x[0]}"><span class="dt">${x[0]==='done'?'<svg><use href="#i-check"/></svg>':''}</span><div><b>${x[1]}</b><span>${x[2]}</span></div><time>${x[3]}</time></li>`).join('')}</ol>
+      <p class="note">${t('Demodata i prototypen.','Demo data in the prototype.')}</p>`;
+  }
+  f.addEventListener('submit',ev=>{ev.preventDefault();run();}); document.addEventListener('langchange',run); run();
+})();
+</script>
+</body>
+</html>

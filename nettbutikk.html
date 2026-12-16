@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nettbutikk og 3PL | Ramberg</title>
+<meta name="description" content="3PL-lager med AutoStore i Sande. Plukk, pakk, hjemlevering samme kveld og returhåndtering for nettbutikker og B2B.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="ecom">
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap page-hero-split">
+    <div>
+      <span class="kicker" data-en="E-commerce and 3PL">Nettbutikk og 3PL</span>
+      <h1 class="display" data-en="Robots pick.<br>People care.">Robotene plukker.<br>Folk bryr seg.</h1>
+      <p class="lead" data-en="Our AutoStore in Sande holds 75,000 bins and sits in the same building as our freight terminal. Orders leave the shelf and join a route the same day.">AutoStore-anlegget vårt i Sande har 75 000 kasser og ligger i samme bygg som godsterminalen. Ordren går fra hylla og rett på rute samme dag.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <a class="btn" href="#fit"><span data-en="Take the fit check">Ta passer-sjekken</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn--ghost" href="#portal"><span data-en="See the portal">Se portalen</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="vid" style="aspect-ratio:4/4.2"><img src="assets/img/Autsotore-scaled.webp" alt="Rød AutoStore-robot på toppen av lagergitteret" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="cap" data-en="Ramberg's AutoStore, Sande">Rambergs AutoStore i Sande</span></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Nøkkeltall">
+  <div class="wrap"><div class="trust-row">
+    <div class="t"><svg><use href="#i-grid"/></svg><div>75 000<small data-en="AutoStore bins">AutoStore-kasser</small></div></div>
+    <div class="t"><svg><use href="#i-box"/></svg><div>25 000<small data-en="pallet places in racking">palleplasser i reol</small></div></div>
+    <div class="t"><svg><use href="#i-cal"/></svg><div data-en="7 days<small>a week in operation</small>">7 dager<small>i uka i drift</small></div></div>
+    <div class="t"><svg><use href="#i-truck"/></svg><div data-en="Same evening<small>home delivery, weekends too</small>">Samme kveld<small>hjemlevering, også i helg</small></div></div>
+    <div class="t"><svg><use href="#i-flame"/></svg><div data-en="About 400<small>pallet places for flammable goods</small>">Rundt 400<small>palleplasser for brannfarlig gods</small></div></div>
+  </div></div>
+</section>
+
+<!-- FIT CHECK -->
+<section class="sec" id="fit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker" data-en="Fit check">Passer-sjekk</span><h2 class="h2" data-en="Is our warehouse right for you?">Passer lageret vårt for deg?</h2></div>
+      <p class="lead" data-en="Move the sliders. You get an honest answer, including when another setup would suit you better.">Dra i glidebryterne. Du får et ærlig svar, også når et annet oppsett passer deg bedre.</p>
+    </div>
+    <div class="fit reveal">
+      <form class="panel" id="fitf" style="display:grid;gap:26px">
+        <div class="field"><div class="range-row"><label for="f-ord" data-en="Orders per month">Ordre per måned</label><output id="o-ord">800</output></div><input class="range" type="range" id="f-ord" min="50" max="20000" step="50" value="800"></div>
+        <div class="field"><div class="range-row"><label for="f-sku" data-en="Products (SKUs)">Varenumre (SKU)</label><output id="o-sku">1 200</output></div><input class="range" type="range" id="f-sku" min="10" max="30000" step="10" value="1200"></div>
+        <div class="field"><div class="range-row"><label for="f-pal" data-en="Pallets in stock">Paller på lager</label><output id="o-pal">20</output></div><input class="range" type="range" id="f-pal" min="0" max="1000" step="5" value="20"></div>
+        <div class="field"><span class="lbl" data-en="Anything special?">Noe spesielt?</span>
+          <div class="opts" style="margin-top:6px">
+            <label class="opt"><input type="checkbox" name="sp" value="adr"><span data-en="Dangerous or flammable">Farlig eller brannfarlig</span></label>
+            <label class="opt"><input type="checkbox" name="sp" value="liquid"><span data-en="Liquids or odour">Væske eller lukt</span></label>
+            <label class="opt"><input type="checkbox" name="sp" value="b2b"><span data-en="Also B2B to stores">Også B2B til butikker</span></label>
+            <label class="opt"><input type="checkbox" name="sp" value="cold"><span data-en="Chilled or frozen">Kjøl eller frys</span></label>
+          </div>
+        </div>
+      </form>
+      <div class="panel ink" style="display:flex;flex-direction:column" aria-live="polite">
+        <span class="small" style="color:#B3B1B6" data-en="Our assessment">Vår vurdering</span>
+        <div class="verdict" id="v-t" style="margin-top:10px"></div>
+        <div class="meter"><i id="v-m"></i></div>
+        <p class="small" id="v-d" style="color:#cfcdd2;font-size:15px"></p>
+        <ul class="ticks" id="v-l" style="font-size:15px"></ul>
+        <a class="btn" href="bli-kunde.html" style="margin-top:auto;align-self:flex-start"><span id="v-c"></span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+        <p class="note" style="color:#8f8d93;margin-top:14px" data-en="Prototype thresholds. Ramberg sets the real criteria and decides whether to show indicative prices.">Prototypens terskler. Ramberg setter de reelle kriteriene og avgjør om veiledende priser skal vises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="sec" style="padding-top:0" id="integrasjoner">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker" data-en="Integrations">Integrasjoner</span><h2 class="h2" data-en="Keep working in your own systems">Jobb videre i dine egne systemer</h2></div>
+      <p class="lead" data-en="Choose your level: fully manual, the customer portal, or a full integration where you never leave your own platform.">Velg nivå: helt manuelt, via Kundeportalen, eller full integrasjon der du aldri forlater din egen plattform.</p>
+    </div>
+    <div class="int-grid reveal">
+      <div class="int"><div><div class="nm">Shopify</div><div class="ty" data-en="E-commerce platform">Nettbutikkplattform</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">WooCommerce</div><div class="ty" data-en="E-commerce platform">Nettbutikkplattform</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">Mystore</div><div class="ty" data-en="E-commerce platform">Nettbutikkplattform</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">nShift</div><div class="ty" data-en="Shipping software">Fraktprogramvare</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">Visma</div><div class="ty" data-en="ERP and accounting">ERP og regnskap</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">Finago</div><div class="ty" data-en="ERP and accounting">ERP og regnskap</div></div><div class="on" data-en="Supported">Støttet</div></div>
+      <div class="int"><div><div class="nm">Noventus</div><div class="ty" data-en="Our warehouse system (WMS)">Vårt lagersystem (WMS)</div></div><div class="on" data-en="Runs the warehouse">Driver lageret</div></div>
+      <div class="int" style="background:var(--ink);color:#fff"><div><div class="nm" data-en="Something else?">Noe annet?</div><div class="ty" style="color:#B3B1B6" data-en="Most B2C and B2B systems can be connected">De fleste B2C- og B2B-systemer kan kobles på</div></div><a class="link" style="color:#F0A3B6" href="bli-kunde.html" data-en="Tell us which">Si hvilket</a></div>
+    </div>
+    <div class="steps reveal" style="margin-top:14px">
+      <div class="step"><div class="num">1</div><h3 data-en="Kick-off">Oppstart</h3><p data-en="We map products, order flow and packaging.">Vi kartlegger varer, ordreflyt og emballasje.</p></div>
+      <div class="step"><div class="num">2</div><h3 data-en="Connect">Koble på</h3><p data-en="Your platform talks to our WMS. Test orders run end to end.">Plattformen din snakker med vårt WMS. Testordre kjøres fra ende til ende.</p></div>
+      <div class="step"><div class="num">3</div><h3 data-en="Goods in">Varemottak</h3><p data-en="Your stock is received, counted and placed in AutoStore.">Varene tas imot, telles og plasseres i AutoStore.</p></div>
+      <div class="step"><div class="num">4</div><h3 data-en="Live">Live</h3><p data-en="Orders flow, and you follow stock and shipments in real time.">Ordrene flyter, og du følger saldo og utsendelser i sanntid.</p><span class="time" data-en="Typical onboarding time set by Ramberg">Typisk oppstartstid settes av Ramberg</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL DEMO -->
+<section class="sec dark" id="portal">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker" data-en="Customer portal">Kundeportalen</span><h2 class="h2" data-en="Look inside before you sign">Se innsiden før du signerer</h2></div>
+      <p class="lead" data-en="Click around. This is a demo of the portal every customer gets: tracking, pickups, stock and invoices in one place.">Klikk rundt. Dette er en demo av portalen alle kunder får: sporing, henting, lager og fakturaer på ett sted.</p>
+    </div>
+    <div class="portal reveal" style="color:var(--ink)">
+      <div class="portal-bar"><i></i><i></i><i></i><span class="url">portal.ramberg.no</span><span style="margin-left:auto" data-en="Demo data">Demodata</span></div>
+      <div class="portal-body">
+        <div class="portal-nav" role="tablist" aria-label="Portal">
+          <div class="pb"><span class="mark" style="width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;font-size:14px">R</span><span data-en="Customer portal">Kundeportal</span></div>
+          <button role="tab" aria-selected="true" data-v="0"><svg><use href="#i-truck"/></svg><span data-en="Shipments">Sendinger</span></button>
+          <button role="tab" aria-selected="false" data-v="1"><svg><use href="#i-cal"/></svg><span data-en="Book pickup">Bestill henting</span></button>
+          <button role="tab" aria-selected="false" data-v="2"><svg><use href="#i-grid"/></svg><span data-en="Stock">Lager</span></button>
+          <button role="tab" aria-selected="false" data-v="3"><svg><use href="#i-invoice"/></svg><span data-en="Invoices">Fakturaer</span></button>
+        </div>
+        <div>
+          <div class="portal-view active" role="tabpanel">
+            <div class="kpis"><div><b>128</b><span data-en="Shipments this week">Sendinger denne uka</span></div><div><b>97,6 %</b><span data-en="Delivered on plan">Levert etter plan</span></div><div><b>2</b><span data-en="Open claims">Åpne reklamasjoner</span></div></div>
+            <table class="ptable"><thead><tr><th data-en="Consignment">Sending</th><th data-en="To">Til</th><th data-en="Parcels">Kolli</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>70 7085 4417 2201</td><td>Trondheim</td><td>4</td><td><span class="st ok" data-en="Delivered">Levert</span></td></tr>
+              <tr><td>70 7085 4417 2202</td><td>Bergen</td><td>1</td><td><span class="st mv" data-en="On route">På rute</span></td></tr>
+              <tr><td>70 7085 4417 2203</td><td>Bodø</td><td>12</td><td><span class="st mv" data-en="At terminal">På terminal</span></td></tr>
+              <tr><td>70 7085 4417 2204</td><td>Stavanger</td><td>2</td><td><span class="st nw" data-en="Booked">Bestilt</span></td></tr>
+            </tbody></table>
+          </div>
+          <div class="portal-view" role="tabpanel">
+            <h4 data-en="Book a pickup">Bestill henting</h4>
+            <div class="form-grid">
+              <div class="field"><label data-en="Pickup address">Henteadresse</label><input class="input" value="Industriveien 12, 3070 Sande"></div>
+              <div class="field"><label data-en="Date">Dato</label><input class="input" type="date" value="2026-12-16"></div>
+              <div class="field"><label data-en="Pallets">Paller</label><input class="input" value="3"></div>
+              <div class="field"><label data-en="Estimated delivery">Beregnet levering</label><input class="input" value="Torsdag 17. desember" readonly></div>
+            </div>
+            <button class="btn" type="button" style="margin-top:18px" onclick="this.querySelector('span').textContent=t('Henting bestilt','Pickup booked')"><span data-en="Book pickup">Bestill henting</span><span class="dot"><svg><use href="#i-check"/></svg></span></button>
+          </div>
+          <div class="portal-view" role="tabpanel">
+            <div class="kpis"><div><b>1 184</b><span data-en="Active SKUs">Aktive varenumre</span></div><div><b>14</b><span data-en="Below reorder point">Under bestillingspunkt</span></div><div><b>FIFO</b><span data-en="Batch and best-before">Batch og best før</span></div></div>
+            <table class="ptable"><thead><tr><th data-en="Item">Vare</th><th data-en="In stock">Saldo</th><th data-en="Reorder point">Bestillingspunkt</th><th data-en="Best before">Best før</th></tr></thead>
+            <tbody><tr><td>Ullpledd grå</td><td>342</td><td>100</td><td>&ndash;</td></tr><tr><td>Kaffe 500 g</td><td>88</td><td>120</td><td>03.2027</td></tr><tr><td>Hudkrem 50 ml</td><td>1 260</td><td>400</td><td>11.2027</td></tr></tbody></table>
+          </div>
+          <div class="portal-view" role="tabpanel">
+            <table class="ptable"><thead><tr><th data-en="Invoice">Faktura</th><th data-en="Period">Periode</th><th data-en="Due">Forfall</th><th>Status</th></tr></thead>
+            <tbody><tr><td>F-26-1182</td><td>Nov 2026</td><td>15.12.2026</td><td><span class="st ok" data-en="Paid">Betalt</span></td></tr><tr><td>F-26-1240</td><td>Des 2026</td><td>15.01.2027</td><td><span class="st nw" data-en="Open">Åpen</span></td></tr></tbody></table>
+            <p class="small" style="margin-top:14px" data-en="Download as PDF or export to your accounting system.">Last ned som PDF eller eksporter til regnskapssystemet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETURNS + SPECIAL -->
+<section class="sec">
+  <div class="wrap split reveal">
+    <div>
+      <span class="kicker" data-en="Returns">Retur</span>
+      <h2 class="h2" data-en="Returns handled before your customer asks">Returer håndtert før kunden spør</h2>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg><span data-en="Testing and quality control">Testing og kvalitetskontroll</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-en="Repair, or destruction when needed">Reparasjon, eller destruksjon ved behov</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-en="Back on the shelf and sellable again">Tilbake på hylla og salgbar igjen</span></li>
+      </ul>
+      <div class="panel" style="margin-top:28px;display:flex;gap:16px;align-items:flex-start"><div class="ico-sq" style="margin:0;flex:none"><svg><use href="#i-flame"/></svg></div><div><b data-en="A warehouse for the goods others turn down">Lager for varene andre sier nei til</b><p class="small" style="margin:6px 0 0" data-en="Dedicated flammable goods store with about 400 pallet places, foam cannons and sealed doors, next to our ADR and liquids store.">Eget lager for brannfarlig gods med rundt 400 palleplasser, skumkanoner og forseglede dører, ved siden av ADR- og væskelageret.</p></div></div>
+    </div>
+    <div class="photo" style="aspect-ratio:4/3.6"><img loading="lazy" src="assets/img/returns-openbox.webp" alt="Åpen pappeske klar for retur"></div>
+  </div>
+</section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+/* Portal demo tabs */
+(function(){ const tabs=[...document.querySelectorAll('.portal-nav button')], views=[...document.querySelectorAll('.portal-view')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{ tabs.forEach(x=>x.setAttribute('aria-selected',x===b)); views.forEach((v,i)=>v.classList.toggle('active', i===+b.dataset.v)); })); })();
+
+/* Fit check, prototype thresholds */
+(function(){
+  const o=document.getElementById('f-ord'), k=document.getElementById('f-sku'), p=document.getElementById('f-pal');
+  const fmt=n=>(+n).toLocaleString('nb-NO');
+  function calc(){
+    document.getElementById('o-ord').textContent=fmt(o.value); document.getElementById('o-sku').textContent=fmt(k.value); document.getElementById('o-pal').textContent=fmt(p.value);
+    const sp=[...document.querySelectorAll('[name=sp]:checked')].map(x=>x.value);
+    let score = Math.min(1, +o.value/2500)*55 + Math.min(1, +k.value/3000)*20 + Math.min(1, +p.value/60)*15 + (sp.includes('b2b')?10:0);
+    score = Math.round(Math.min(100, score));
+    let T,D,C, L=[];
+    if(sp.includes('cold')){ T=t('La oss snakke først','Let us talk first'); D=t('Kjøl og frys er ikke en del av standardtilbudet i Sande. Kundeansvarlig kan si hva som er mulig.','Chilled and frozen storage is not part of the standard offer in Sande. Your account manager can tell you what is possible.'); C=t('Spør om kjøl og frys','Ask about chilled and frozen'); score=Math.min(score,35); }
+    else if(score>=65){ T=t('Svært god match','A very good fit'); D=t('Volumet ditt utnytter AutoStore fullt ut, med korte ledetider og høy plukkpresisjon.','Your volume makes full use of AutoStore, with short lead times and high picking accuracy.'); C=t('Få et tilbud','Get an offer'); }
+    else if(score>=35){ T=t('God match','A good fit'); D=t('Du er i en størrelse der 3PL vanligvis lønner seg, spesielt i sesongtopper.','You are at a size where 3PL usually pays off, especially in seasonal peaks.'); C=t('Snakk med 3PL-teamet','Talk to the 3PL team'); }
+    else { T=t('Kanskje litt tidlig','Perhaps a little early'); D=t('Lageret vårt er bygget for større nettbutikker og B2B. Med lavere volum kan det lønne seg å vente, eller starte med frakt alene.','Our warehouse is built for larger online stores and B2B. At lower volumes it may pay to wait, or start with freight only.'); C=t('Spør om frakt i stedet','Ask about freight instead'); }
+    if(sp.includes('adr')) L.push(t('Brannfarlig og ADR: eget sikret lager','Flammable and ADR: a dedicated, secured store'));
+    if(sp.includes('liquid')) L.push(t('Væske og lukt: egen lagerdel','Liquids and odour: a separate storage area'));
+    if(sp.includes('b2b')) L.push(t('B2B: samme lager, rett på stykkgodsnettet','B2B: same warehouse, straight onto the freight network'));
+    if(+o.value>=2500) L.push(t('Hjemlevering samme kveld, også i helg','Same-evening home delivery, weekends too'));
+    document.getElementById('v-t').textContent=T; document.getElementById('v-d').textContent=D; document.getElementById('v-c').textContent=C;
+    document.getElementById('v-m').style.width=score+'%';
+    document.getElementById('v-l').innerHTML=L.map(x=>`<li><svg><use href="#i-check"/></svg><span>${x}</span></li>`).join('');
+  }
+  document.getElementById('fitf').addEventListener('input',calc); document.addEventListener('langchange',calc); calc();
+})();
+</script>
+</body>
+</html>

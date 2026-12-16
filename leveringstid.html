@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sjekk leveringstid | Ramberg</title>
+<meta name="description" content="Se forventet fremføringstid for stykkgods mellom to postnumre i Norge, og om jernbane er et alternativ.">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="lead">
+<main id="main">
+<section class="page-hero" style="padding-bottom:28px">
+  <div class="wrap">
+    <span class="kicker" data-en="Delivery time checker">Sjekk leveringstid</span>
+    <h1 class="display" style="font-size:clamp(44px,7.4vw,108px)" data-en="From postcode<br>to postcode">Fra postnummer<br>til postnummer</h1>
+    <p class="lead" style="margin-top:20px" data-en="See how many working days part-load freight takes between two places in Norway, and whether rail is an option on the way. Days only. Prices are agreed in your contract.">Se hvor mange virkedager stykkgods bruker mellom to steder i Norge, og om jernbane er et alternativ underveis. Bare dager. Pris avtales i kundeavtalen.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="network">
+      <div class="checker" data-line="#line">
+        <h2 class="h3" data-en="Your route">Din rute</h2>
+        <form novalidate>
+          <div class="pc-row">
+            <div class="field"><label for="from" data-en="From postcode">Fra postnummer</label><input class="input" id="from" name="from" inputmode="numeric" autocomplete="off" placeholder="1405" value="1405"></div>
+            <button class="swap" type="button" aria-label="Bytt retning"><svg><use href="#i-swap"/></svg></button>
+            <div class="field"><label for="to" data-en="To postcode">Til postnummer</label><input class="input" id="to" name="to" inputmode="numeric" autocomplete="off" placeholder="9008" value="9008"></div>
+          </div>
+        </form>
+        <p class="err" role="alert"></p>
+        <div class="result" aria-live="polite"></div>
+        <div class="field"><span class="lbl" data-en="Try a common route">Prøv en vanlig rute</span>
+          <div class="opts" id="quick" style="margin-top:6px">
+            <button type="button" class="ntag" data-r="0150,5003">Oslo – Bergen</button>
+            <button type="button" class="ntag" data-r="3070,4006">Sande – Stavanger</button>
+            <button type="button" class="ntag" data-r="1405,8006">Langhus – Bodø</button>
+            <button type="button" class="ntag" data-r="7010,9600">Trondheim – Hammerfest</button>
+          </div>
+        </div>
+        <p class="note" data-en="Indicative working days for groupage from fixed route plans. The prototype uses sample data by region; the live version would read Ramberg's route plans.">Veiledende virkedager for stykkgods etter faste ruteplaner. Prototypen bruker eksempeldata per region; den ekte versjonen henter Rambergs ruteplaner.</p>
+      </div>
+      <div class="line-card">
+        <div class="top">
+          <div><h2 class="h3" data-en="Your route on the line">Ruten din på linja</h2><p class="small" style="margin:6px 0 0" data-en="Red is road on our network. Green dotted is a rail option.">Rødt er vei i vårt nettverk. Grønn stiplet er mulighet for jernbane.</p></div>
+          <div class="legend"><span><i style="background:#A90533"></i><span data-en="Ramberg terminal">Ramberg-terminal</span></span><span><i style="background:#1D1C1F;border:2px solid #8f8d93"></i>Partner</span></div>
+        </div>
+        <div id="line" style="margin-top:28px"></div>
+        <div class="line-facts">
+          <div><b data-en="Not a customer yet?">Ikke kunde ennå?</b><span><a class="link" style="color:#F0A3B6" href="bli-kunde.html" data-en="Become a customer">Bli kunde</a></span></div>
+          <div><b data-en="Already shipping?">Sender du allerede?</b><span><a class="link" style="color:#F0A3B6" href="https://portal.ramberg.no/" data-en="Exact times in the portal">Eksakte tider i portalen</a></span></div>
+          <div><b data-en="Containers">Container</b><span><a class="link" style="color:#F0A3B6" href="vareeiere.html#container" data-en="Rail lead times">Ledetider på bane</a></span></div>
+          <div><b data-en="Disruptions">Avvik</b><span><a class="link" style="color:#F0A3B6" href="driftsmeldinger.html" data-en="Service notices">Driftsmeldinger</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+rbChecker(document.querySelector('.checker'));
+document.querySelectorAll('#quick button').forEach(b=>{ b.style.cursor='pointer'; b.style.border='0'; b.addEventListener('click',()=>{ const [a,c]=b.dataset.r.split(','); document.getElementById('from').value=a; const to=document.getElementById('to'); to.value=c; to.dispatchEvent(new Event('input')); }); });
+</script>
+</body>
+</html>
