@@ -168,7 +168,7 @@ section{position:relative}
 @media (max-width:900px){.diff{grid-template-columns:1fr}.diff-cards{grid-template-columns:1fr;gap:32px}}
 
 /* ---------- Diagonal wedge transition ---------- */
-.wedge{position:relative;height:150vh;background:var(--bg)}
+.wedge{position:relative;height:320vh;background:var(--bg)}
 .wedge-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 .wedge-dark{position:absolute;inset:0;background:var(--ink);clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
 .wedge-truck{position:absolute;width:clamp(260px,38vw,600px);left:0;top:0;will-change:transform;filter:drop-shadow(0 30px 28px rgba(0,0,0,.32))}
