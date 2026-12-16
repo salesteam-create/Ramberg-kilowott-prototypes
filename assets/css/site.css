@@ -1384,3 +1384,7 @@ body{word-spacing:.06em}.display,.h2,h1,h2,h3{word-spacing:normal}
 .ft-hero::after{z-index:1;inset:0 0 -2px 0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.45) 35%,rgba(0,0,0,.85) 66%,#000 94%)}
 .ft-hero-c{z-index:2}
 @media (max-width:600px){.ft-hero{padding-left:20px;padding-right:20px}.ft-hero-c{width:100%}}
+/* CTA box: darker gradient behind the copy for readability */
+.ctabox::after{background:linear-gradient(90deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.82) 100%)}
+@media (max-width:900px){.ctabox::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.88) 100%)}}
+.ctacopy h2,.ctacopy p,.ctacopy .kicker{text-shadow:0 1px 12px rgba(0,0,0,.35)}
