@@ -1291,3 +1291,4 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .header.is-stuck{box-shadow:0 1px 0 var(--line)}
 @media (min-width:1081px){.header .nav{margin-left:-12px}}
 body:not([data-page="home"]) .header{box-shadow:0 1px 0 var(--line)}
+main h1.display{font-size:clamp(46px,5.4vw,100px)!important;letter-spacing:-.045em;line-height:.92}
