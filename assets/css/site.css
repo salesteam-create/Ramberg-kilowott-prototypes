@@ -1129,3 +1129,9 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 @media (max-width:900px){.pb-facts{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.pb-facts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pb-track{animation:none}}
+/* proof band v4: certification seals */
+.pb-item{display:inline-flex;align-items:center;gap:clamp(16px,1.6vw,28px);padding:0 clamp(28px,3.4vw,64px)}
+.pb-item .pb-word{padding:0;font-size:clamp(36px,4.4vw,84px)}
+.pb-seal{flex:none;display:grid;place-items:center;width:clamp(58px,5.6vw,104px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);position:relative;color:#fff}
+.pb-seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(255,255,255,.35)}
+.pb-seal svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;font-family:var(--head)}
