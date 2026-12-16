@@ -1286,3 +1286,8 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .kt-person .kt-info a{font-size:14.5px;word-break:break-all}
 @media (max-width:1100px){.kt-people{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.kt-people{grid-template-columns:1fr}}
+/* same white header on every page, as on home */
+.header,.header.is-stuck{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header.is-stuck{box-shadow:0 1px 0 var(--line)}
+@media (min-width:1081px){.header .nav{margin-left:-12px}}
+body:not([data-page="home"]) .header{box-shadow:0 1px 0 var(--line)}
