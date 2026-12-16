@@ -454,11 +454,18 @@ check();
       const s=W*3.2/1600, iw=1600*s, ih=900*s, room=H-panel.offsetHeight-40;
       const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
       ctx.fillStyle='#030c1a'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,W*.5-FX*iw,oy,iw,ih);
-      const g=ctx.createLinearGradient(0,b-H*.22,0,b); g.addColorStop(0,'rgba(3,12,26,0)'); g.addColorStop(1,'#030c1a'); ctx.fillStyle=g; ctx.fillRect(0,b-H*.22,W,H*.22+1);
-      pins(W*.5-FX*iw,oy,s); return; }
+      const g0=b-ih*.34, g1=b-ih*.1, g=ctx.createLinearGradient(0,g0,0,g1); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.65,'rgba(0,0,0,.85)'); g.addColorStop(1,'#000'); ctx.fillStyle=g; ctx.fillRect(0,g0,W,g1-g0); ctx.fillStyle='#000'; ctx.fillRect(0,g1-1,W,H-g1+1);
+      fade(W,H); pins(W*.5-FX*iw,oy,s); return; }
     const s=Math.max(W/1434,H/900), iw=1600*s, ih=900*s;   /* map edge to edge (map art spans x 83-1516 of 1600) */
     ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
+    fade(W,H);
     pins((W-iw)/2,(H-ih)/2,s);
+  }
+  /* soft black fades top and bottom, hiding the map's hard edges and the film's progress bar */
+  function fade(W,H){
+    const t=H*.26, b=H*.34;
+    let g=ctx.createLinearGradient(0,0,0,t); g.addColorStop(0,'#000'); g.addColorStop(.35,'rgba(0,0,0,.75)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,t);
+    g=ctx.createLinearGradient(0,H-b,0,H); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.6,'rgba(0,0,0,.8)'); g.addColorStop(1,'#000'); ctx.fillStyle=g; ctx.fillRect(0,H-b,W,b+1);
   }
   /* pins fade in once the camera has settled on the last frame; each one pulses like a live signal */
   function pins(ox,oy,s){
