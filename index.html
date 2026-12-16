@@ -33,15 +33,9 @@
         </div>
       </div>
     </div>
-</section>
-
-<!-- ARC MARQUEE: certifications and integrations travel along a semicircle -->
-<section class="arc-sec" aria-label="Sertifiseringer og integrasjoner">
-  <div class="arc" id="arc">
-    <div class="arc-track" id="mq"></div>
-    <div class="arc-center">
-      <span class="kicker both" data-en="Certified and connected">Sertifisert og koblet på</span>
-      <h2 class="h2" data-en="Standards you can trust.<br>Systems you already use.">Standarder du kan stole på.<br>Systemer du allerede bruker.</h2>
+  <div class="wrap">
+    <div class="marquee" aria-label="Sertifiseringer og integrasjoner">
+      <div class="marquee-track" id="mq"></div>
     </div>
   </div>
 </section>
@@ -282,53 +276,7 @@
 {
 /* ---------- Marquee: standards and integrations ---------- */
 const MQ=[['i-shield','ISO 9001'],['i-leaf','Miljøfyrtårn'],['i-award','Miljøprisen 2025'],['i-grid','AutoStore'],['i-box','Noventus WMS'],['i-doc','NSAB 2015'],['i-cart','Shopify'],['i-plug','nShift'],['i-invoice','Visma'],['i-rail','CargoScan']];
-/* ---------- Arc marquee: names glide along a semicircle, tilt with the curve and fade at the ends ---------- */
-(function(){
-  const arc=document.getElementById('arc'), track=document.getElementById('mq');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const VIS=96, FADE=26, SPEED=5;                     /* visible half-angle, fade band, degrees per second */
-  let items=[], ang=[], SPAN=360, R=300, cx=0, cy=0, off=0, last=performance.now(), paused=false, visible=true;
-  function build(){
-    let list=MQ.slice(); track.innerHTML='';
-    const mk=l=>l.map(m=>`<span class="mq"><svg><use href="#${m[0]}"/></svg>${m[1]}</span>`).join('');
-    track.innerHTML=mk(list); items=[...track.children];
-    /* space by real width along the arc; repeat the list until it covers more than the visible arc */
-    const gap=Math.max(28,R*0.09);
-    const span=()=>items.reduce((t,el)=>t+(el.offsetWidth+gap)/R*180/Math.PI,0);
-    while(span()<2*VIS+40){ list=list.concat(MQ); track.innerHTML=mk(list); items=[...track.children]; }
-    let acc=0; ang=items.map(el=>{ const w=(el.offsetWidth+gap)/R*180/Math.PI; const c=acc+w/2; acc+=w; return c; });
-    SPAN=acc;
-  }
-  function size(){
-    const w=arc.clientWidth, narrow=w<700;
-    arc.classList.toggle('narrow',narrow);
-    R=narrow?Math.max(150,w*0.44):Math.max(260,Math.min(w*0.36,440));
-    cx=w/2; cy=R+Math.max(30,R*0.12);
-    arc.style.setProperty('--cy',cy+'px'); arc.style.setProperty('--r',R+'px');
-    arc.style.setProperty('--arc-h',(cy+R*Math.cos(VIS*Math.PI/180)*-1+30)+'px');
-    build();
-  }
-  function place(){
-    items.forEach((el,i)=>{
-      const a=((ang[i]+off)%SPAN+SPAN)%SPAN-SPAN/2;        /* 0 = top of the arc */
-      const o=Math.max(0,Math.min(1,(VIS-Math.abs(a))/FADE));
-      el.style.opacity=o.toFixed(3); el.style.visibility=o>0?'visible':'hidden';
-      if(o<=0) return;
-      const t=a*Math.PI/180;
-      el.style.transform=`translate(${cx+R*Math.sin(t)}px,${cy-R*Math.cos(t)}px) translate(-50%,-50%) rotate(${a}deg)`;
-    });
-  }
-  function tick(now){
-    const dt=Math.min(64,now-last); last=now;
-    if(!paused&&visible&&!reduce) off+=SPEED*dt/1000;
-    place(); requestAnimationFrame(tick);
-  }
-  arc.addEventListener('mouseenter',()=>paused=true);
-  arc.addEventListener('mouseleave',()=>paused=false);
-  if('IntersectionObserver' in window) new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(arc);
-  let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(()=>{size();place();},120);});
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{size(); place(); requestAnimationFrame(tick);});
-})();
+document.getElementById('mq').innerHTML=[...MQ,...MQ].map(m=>`<span class="mq"><svg><use href="#${m[0]}"/></svg>${m[1]}</span>`).join('');
 
 /* ---------- Proof wall: real facts, no invented testimonials ---------- */
 const PW=[
