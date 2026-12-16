@@ -358,7 +358,7 @@ document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(
     const cb=copy.offsetTop+copy.offsetHeight+(narrow?24:40);
     const over=PW>=900;
     let cw, ch; const room=PH-cb-PH*.05;
-    if(over){ cw=Math.min(PW*.92,1360); ch=Math.max(Math.min(cw*.56,room),340); }
+    if(over){ const gw=document.querySelector('.wrap'), gut=gw?gw.getBoundingClientRect().left+parseFloat(getComputedStyle(gw).paddingLeft):PW*.04; cw=PW-2*gut; ch=Math.max(Math.min(cw*.56,room),340); }
     else { cw=Math.min(PW*.88,880); ch=cw*.56; if(ch>room){ ch=Math.max(160,room); cw=ch/.56; } }
     sec.style.marginBottom=-Math.max(0,PH-(cb+ch)-24)+'px';
     const q=ease(clamp((p-.04)/.6));
