@@ -67,15 +67,27 @@
 
   const footer = `
 <footer class="footer">
+  <div class="ft-hero">
+    <img class="ft-bg" src="assets/img/norway-forest-road.webp" alt="" loading="lazy">
+    <div class="ft-hero-c">
+      <span class="ft-trust" data-en="Winner of the Environmental Prize 2025">Vinner av Miljøprisen 2025</span>
+      <h2 data-en="Get service notices for your region">Få driftsmeldinger for din region</h2>
+      <form class="subscribe" onsubmit="event.preventDefault();this.innerHTML='<span class=&quot;ft-thanks&quot;>'+t('Takk! Du får neste melding.','Thank you! You will get the next notice.')+'</span>'">
+        <label class="sr-only" for="f-mail">E-post</label>
+        <input id="f-mail" type="email" required placeholder="Din e-postadresse" data-en-ph="Enter your email">
+        <button class="btn" type="submit"><span data-en="Subscribe">Abonner</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></button>
+      </form>
+    </div>
+  </div>
   <div class="wrap">
     <div class="foot-top">
-      <div>
-        <h3 data-en="Get service notices for your region">Få driftsmeldinger for din region</h3>
-        <form class="subscribe" onsubmit="event.preventDefault();this.innerHTML='<span style=&quot;padding:10px 14px;color:#191919;font-weight:600;font-size:14px&quot;>'+t('Takk! Du får neste melding.','Thank you! You will get the next notice.')+'</span>'">
-          <label class="sr-only" for="f-mail">E-post</label>
-          <input id="f-mail" type="email" required placeholder="Din e-postadresse" data-en-ph="Enter your email">
-          <button class="btn" type="submit" data-en="Subscribe">Abonner</button>
-        </form>
+      <div class="ft-brand">
+        <img class="ft-logo" src="assets/img/logo-reg.png" alt="Ramberg" width="150" height="40">
+        <p data-en="97 years of freight across Norway, with own terminals and local partners from Tana to Arendal.">97 år med gods over hele Norge, med egne terminaler og lokale partnere fra Tana til Arendal.</p>
+        <div class="ft-pills">
+          <a href="https://www.linkedin.com/company/bh.ramberg-transport-as">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://portal.ramberg.no/" data-en="Customer portal <span aria-hidden=&quot;true&quot;>↗</span>">Kundeportal <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <div><h4 data-en="Customers">Kunder</h4><ul>
         <li><a href="vareeiere.html" data-en="Shippers">Vareeiere</a></li>
@@ -95,19 +107,17 @@
         <li><a href="index.html#baerekraft" data-en="Sustainability">Bærekraft</a></li>
         <li><a href="index.html#aktuelt" data-en="News">Aktuelt</a></li>
       </ul></div>
-      <div><h4 data-en="Contact">Kontakt</h4><ul>
-        <li>32 26 74 00</li>
-        <li>kundeservice@ramberg.no</li>
+      <div><h4 data-en="Get in touch">Kontakt</h4><ul class="ft-contact">
         <li>Orhusveien 1, Sande</li>
-        <li><a href="https://www.linkedin.com/company/bh.ramberg-transport-as">LinkedIn</a></li>
+        <li><a href="tel:+4732267400">32 26 74 00</a></li>
+        <li><a href="mailto:kundeservice@ramberg.no">kundeservice@ramberg.no</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
       <span data-en="All assignments under <b>NSAB 2015</b>">Alle oppdrag etter <b>NSAB 2015</b></span>
-      <span data-en="Prototype by <b>Kilowott</b>">Prototype av <b>Kilowott</b></span>
+      <span data-en="Prototype by <b>KILOWOTT</b>">Prototype av <b>KILOWOTT</b></span>
     </div>
   </div>
-  <div class="wordmark" aria-hidden="true">Ramberg</div>
 </footer>`;
   document.body.insertAdjacentHTML('beforeend', footer);
 
