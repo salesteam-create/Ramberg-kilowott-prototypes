@@ -246,12 +246,13 @@
 
 <!-- NEWS -->
 <!-- Proof marquee: real, checkable credentials + tender pack -->
-<section class="proof-band" aria-label="Dokumentasjon">
+<section class="proof-band pb-red" aria-label="Dokumentasjon">
   <div class="wrap proof-head">
     <div><span class="kicker" data-en="Documented">Dokumentert</span><p class="proof-line" data-en="Certificates and climate data, ready for your tender.">Sertifikater og klimadata, klare for anbudet ditt.</p></div>
-    <a class="btn btn--grey" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="btn btn--light" href="#" id="tender"><span data-en="Download tender pack">Last ned anbudspakke</span><span class="dot"><svg><use href="#i-arrow"/></svg></span></a>
   </div>
-  <div class="proof-mq"><div class="proof-track" id="pmq"></div></div>
+  <div class="pb-row pb-big" data-dir="-1" data-speed="70"><div class="pb-track" id="pmqA"></div></div>
+  <div class="pb-row pb-small" data-dir="1" data-speed="45"><div class="pb-track" id="pmqB"></div></div>
 </section>
 
 <section class="sec white" id="aktuelt" style="padding-top:0">
@@ -554,11 +555,27 @@ document.addEventListener('langchange',()=>show(cur));
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',mode); mq.addEventListener('change',mode); mode();
 })();
 
-/* ---------- Proof marquee ---------- */
-const PMQ=[['i-shield','ISO 9001:2015-sertifisert','ISO 9001:2015 certified'],['i-award','Miljøprisen 2025, NHO Logistikk og Transport','Environmental Prize 2025, NHO Logistics and Transport'],['i-leaf','Miljøfyrtårn-sertifisert','Miljøfyrtårn certified'],['i-check','95 % levert etter plan','95% delivered on plan'],['i-leaf','100 % fornybar strøm','100% renewable power'],['i-grid','10 000 m² solceller på Langhus','10,000 m² of solar panels at Langhus'],['i-truck','Først i Norge med solcelledrevet elektrisk terminaltraktor','First in Norway with a solar-powered electric terminal tractor'],['i-doc','Først i Norge med EAN-standarden for kolli','First Norwegian carrier on the EAN parcel standard'],['i-rail','CO₂-rapporter til kundene','CO₂ reports for customers']];
-function drawPMQ(){ const L=window.LANG==='en'; const one=PMQ.map(m=>`<span class="pq"><svg><use href="#${m[0]}"/></svg>${L?m[2]:m[1]}</span>`).join('');
-  document.getElementById('pmq').innerHTML=one+one.replace(/class="pq"/g,'class="pq" aria-hidden="true"'); }
+/* ---------- Proof marquee: two rows, opposite directions, boosted by scroll ---------- */
+const PMQ_BIG=[['ISO 9001','ISO 9001'],['Miljøprisen 2025','Environmental Prize 2025'],['Miljøfyrtårn','Miljøfyrtårn'],['95 % etter plan','95% on plan'],['100 % fornybar','100% renewable']];
+const PMQ_SMALL=[['i-award','NHO Logistikk og Transport, Miljøprisen 2025','NHO Logistics and Transport, Environmental Prize 2025'],['i-shield','ISO 9001:2015 for transport, terminal og lager','ISO 9001:2015 for transport, terminal and warehousing'],['i-grid','10 000 m² solceller på Langhus','10,000 m² of solar panels at Langhus'],['i-truck','Først i Norge med solcelledrevet elektrisk terminaltraktor','First in Norway with a solar-powered electric terminal tractor'],['i-doc','Først i Norge med EAN-standarden for kolli','First Norwegian carrier on the EAN parcel standard'],['i-rail','CO₂-rapporter til kundene','CO₂ reports for customers'],['i-leaf','Elektriske trucker, biler og maskinpark','Electric forklifts, cars and machinery']];
+const STAR='<svg class="pb-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0l4.6 13.4L38 9.6l-9.4 10.4L38 30.4l-13.4-3.8L20 40l-4.6-13.4L2 30.4l9.4-10.4L2 9.6l13.4 3.8z"/></svg>';
+function drawPMQ(){ const L=window.LANG==='en'?1:0;
+  const big=PMQ_BIG.map((m,i)=>`<span class="pb-word${i%2?' ol':''}">${m[L]}</span>${STAR}`).join('');
+  const small=PMQ_SMALL.map(m=>`<span class="pb-chip"><svg><use href="#${m[0]}"/></svg>${m[L+1]}</span>`).join('');
+  document.getElementById('pmqA').innerHTML=`<div class="pb-set">${big}</div><div class="pb-set" aria-hidden="true">${big}</div>`;
+  document.getElementById('pmqB').innerHTML=`<div class="pb-set">${small}</div><div class="pb-set" aria-hidden="true">${small}</div>`; }
 drawPMQ(); document.addEventListener('langchange',drawPMQ);
+(function(){ const band=document.querySelector('.pb-red'); if(!band) return;
+  const rows=[...band.querySelectorAll('.pb-row')].map(r=>({el:r.querySelector('.pb-track'),dir:+r.dataset.dir,sp:+r.dataset.speed,x:0}));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let vis=false, last=0, lastY=scrollY, boost=0;
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis){ last=performance.now(); requestAnimationFrame(loop); } }).observe(band);
+  addEventListener('scroll',()=>{ const d=scrollY-lastY; lastY=scrollY; boost=Math.min(14,boost+Math.abs(d)*.06); },{passive:true});
+  function loop(now){ if(!vis) return; const dt=Math.min(.05,(now-last)/1000); last=now; boost*=.92;
+    rows.forEach(r=>{ const w=r.el.firstElementChild?r.el.firstElementChild.offsetWidth:0; if(!w) return;
+      r.x+=r.dir*r.sp*(1+boost)*dt; if(r.x<=-w) r.x+=w; if(r.x>0) r.x-=w; r.el.style.transform=`translate3d(${r.x}px,0,0)`; });
+    requestAnimationFrame(loop); }
+})();
 document.getElementById('tender').addEventListener('click',e=>{e.preventDefault(); e.currentTarget.querySelector('span').textContent=t('Anbudspakken sendes på e-post','Tender pack sent by email');});
 </script>
 </body>
