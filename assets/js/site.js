@@ -119,6 +119,8 @@
   const hdr = document.querySelector('.header');
   const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 12);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const setHdr = () => document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+  setHdr(); addEventListener('resize', setHdr);
 
   /* mobile menu */
   const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
