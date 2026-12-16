@@ -41,6 +41,7 @@
     ['leveringstid.html','Leveringstid','Delivery times','lead'],
     ['driftsmeldinger.html','Driftsmeldinger','Service notices','notices'],
     ['partner.html','Kjør for oss','Drive for us','partner'],
+    ['kontakt.html','Kontakt','Contact','contact'],
   ];
   const svcList = [
     ['vareeiere.html#stykkgods','svc-partload','Stykk- og partigods','Part-load freight','Faste ruter, opptil 2 000 kg via terminal','Fixed routes, up to 2,000 kg via terminal'],
@@ -151,10 +152,11 @@
         <li><a href="index.html#baerekraft" data-en="Sustainability">Bærekraft</a></li>
         <li><a href="index.html#aktuelt" data-en="News">Aktuelt</a></li>
       </ul></div>
-      <div><h4 data-en="Get in touch">Kontakt</h4><ul class="ft-contact">
+      <div><h4><a href="kontakt.html" data-en="Get in touch">Kontakt</a></h4><ul class="ft-contact">
         <li>Orhusveien 1, Sande</li>
         <li><a href="tel:+4732267400">32 26 74 00</a></li>
         <li><a href="mailto:kundeservice@ramberg.no">kundeservice@ramberg.no</a></li>
+        <li><a href="kontakt.html" data-en="All terminals">Alle terminaler</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
