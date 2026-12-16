@@ -858,3 +858,6 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .svc-pin.pinned .hc-row{will-change:transform}
 .svc-pin.pinned .sec-head{margin-bottom:clamp(24px,4vh,48px)}
 @media (max-width:900px){.hc-row{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.hc{width:78vw;scroll-snap-align:start}}
+
+/* logo marquee: no borders, even spacing */
+.marquee{border:0;margin-top:clamp(12px,1.6vw,28px)}
