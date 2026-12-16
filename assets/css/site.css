@@ -849,3 +849,12 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .hc:is(:hover,:focus-visible,.on) .hc-arrow .a2{transform:translate(0,0)}
 @media (max-width:900px){.hc-row{grid-auto-flow:column;grid-auto-columns:72%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.hc{scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.hc,.hc *{transition-duration:.2s!important;transition-delay:0s!important}}
+
+/* services: bigger cards + horizontal scroll pin */
+.hc-row{display:flex;gap:clamp(16px,1.6vw,28px);grid-template-columns:none}
+.hc{flex:none;width:clamp(280px,min(27vw,calc((100vh - 330px) * .8)),460px);aspect-ratio:4/5}
+.svc-pin.pinned{padding:0}
+.svc-pin.pinned .svc-stick{position:sticky;top:var(--hdr-h,64px);min-height:calc(100vh - var(--hdr-h,64px));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(28px,5vh,64px);overflow:hidden}
+.svc-pin.pinned .hc-row{will-change:transform}
+.svc-pin.pinned .sec-head{margin-bottom:clamp(24px,4vh,48px)}
+@media (max-width:900px){.hc-row{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.hc{width:78vw;scroll-snap-align:start}}
