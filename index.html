@@ -435,7 +435,7 @@ check();
       const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
       ctx.fillStyle='#030c1a'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,W*.5-FX*iw,oy,iw,ih);
       const g=ctx.createLinearGradient(0,b-H*.22,0,b); g.addColorStop(0,'rgba(3,12,26,0)'); g.addColorStop(1,'#030c1a'); ctx.fillStyle=g; ctx.fillRect(0,b-H*.22,W,H*.22+1); return; }
-    const s=Math.max(W/1600,H/900), iw=1600*s, ih=900*s;   /* full frame, no zoom, centred */
+    const s=Math.max(W/1434,H/900), iw=1600*s, ih=900*s;   /* map edge to edge (map art spans x 83-1516 of 1600) */
     ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
   }
   function target(){ const r=sec.getBoundingClientRect(); T=Math.min(1,Math.max(0,-r.top/Math.max(1,sec.offsetHeight-pin.offsetHeight))); if(!raf) raf=requestAnimationFrame(tick); }
