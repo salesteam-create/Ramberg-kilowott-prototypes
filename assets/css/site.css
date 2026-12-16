@@ -814,3 +814,38 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 .dx-btn{margin-top:8px}
 .dots button{position:relative;z-index:1}
 .dots .bar{z-index:0}
+
+/* ---------- Service hover cards (image pulls back on hover) ---------- */
+.hc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.4vw,24px)}
+.hc{--sp:cubic-bezier(.22,1.2,.36,1);--d:.7s;position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#242424;color:#fff;text-decoration:none;isolation:isolate;outline:none}
+.hc:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hc-media{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0 round 18px);transition:clip-path var(--d) var(--sp);will-change:clip-path}
+.hc-img{position:absolute;inset:-14px;transition:translate .5s cubic-bezier(.2,.8,.2,1),scale var(--d) var(--sp)}
+.hc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hc-shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.27) 45%,rgba(0,0,0,0));transition:opacity .35s ease-out;pointer-events:none}
+.hc-top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:1}
+.hc-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:500;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.hc-arrow{position:relative;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .3s ease-out,border-color .3s ease-out}
+.hc-arrow>span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;transition:transform var(--d) var(--sp)}
+.hc-arrow svg{width:16px;height:16px}
+.hc-arrow .a2{transform:translate(-22px,22px)}
+.hc-body{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;transform:translateY(var(--rv,0px));transition:transform var(--d) var(--sp)}
+.hc-title{margin:0;font-size:clamp(20px,1.6vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.hc-title .wd{display:inline-block;white-space:nowrap}
+.hc-title .ch{display:inline-block;position:relative;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.hc-title .ch>span{display:inline-block;text-shadow:0 1.2em 0 currentColor;transition:transform var(--d) var(--sp)}
+.hc-reveal{display:flex;flex-direction:column;gap:12px;padding-top:10px;opacity:0;transition:opacity .2s ease-out}
+.hc-reveal p{margin:0;font-size:14px;line-height:1.45;color:rgba(243,238,230,.72);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hc-meta{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#F09AB0}
+/* active state */
+.hc:is(:hover,:focus-visible,.on) .hc-media{clip-path:inset(8px 8px var(--cb,140px) 8px round 12px)}
+.hc:is(:hover,:focus-visible,.on) .hc-img{scale:1.06}
+.hc:is(:hover,:focus-visible,.on) .hc-shade{opacity:0}
+.hc:is(:hover,:focus-visible,.on) .hc-body{transform:translateY(0)}
+.hc:is(:hover,:focus-visible,.on) .hc-reveal{opacity:1;transition:opacity .45s .12s ease-out}
+.hc:is(:hover,:focus-visible,.on) .hc-title .ch>span{transform:translateY(-1.2em)}
+.hc:is(:hover,:focus-visible,.on) .hc-arrow{background:var(--red);border-color:var(--red)}
+.hc:is(:hover,:focus-visible,.on) .hc-arrow .a1{transform:translate(22px,-22px)}
+.hc:is(:hover,:focus-visible,.on) .hc-arrow .a2{transform:translate(0,0)}
+@media (max-width:900px){.hc-row{grid-auto-flow:column;grid-auto-columns:72%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.hc{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.hc,.hc *{transition-duration:.2s!important;transition-delay:0s!important}}
