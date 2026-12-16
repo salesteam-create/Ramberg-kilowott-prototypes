@@ -171,9 +171,9 @@ section{position:relative}
 .wedge{position:relative;height:150vh;background:var(--bg)}
 .wedge-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 .wedge-dark{position:absolute;inset:0;background:var(--ink);clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
-.wedge-truck{position:absolute;width:clamp(340px,52vw,820px);left:0;top:0;will-change:transform;filter:drop-shadow(0 30px 28px rgba(0,0,0,.32))}
+.wedge-truck{position:absolute;width:clamp(260px,38vw,600px);left:0;top:0;will-change:transform;filter:drop-shadow(0 30px 28px rgba(0,0,0,.32))}
 .wedge-truck img{display:block;width:100%;height:auto}
-.wedge-truck .wt-logo{position:absolute;left:37%;top:50%;width:26%;transform:translate(-50%,-50%)}
+.wedge-truck .wt-logo{position:absolute;left:37.3%;top:52.3%;width:26%;transform:translate(-50%,-37%)}
 .wedge-copy{position:absolute;left:0;right:0;bottom:11vh;text-align:center;color:#fff;opacity:0;transition:opacity .5s}
 .wedge-copy p{display:inline-block;font-family:var(--head);font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0}
 @media (prefers-reduced-motion:reduce){.wedge{height:auto}.wedge-sticky{position:relative;height:56vh}.wedge-dark{clip-path:none}.wedge-copy{opacity:1}}

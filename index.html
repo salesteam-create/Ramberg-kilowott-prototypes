@@ -290,9 +290,10 @@ function onW(){
   const r=wedge.getBoundingClientRect(), H=innerHeight, W=innerWidth;
   const p=Math.min(1,Math.max(0,(-r.top)/(r.height-H)));
   const tw=truck.offsetWidth, th=truck.offsetHeight;
-  const e=-tw+p*(W+tw);              /* rear of the truck = edge of the dark area */
+  const x=-tw+p*(W+tw*1.1);           /* truck left edge */
+  const e=x+tw*0.42;                  /* dark edge sits under the trailer, so the truck pulls it */
   dark.style.clipPath=`inset(0 ${Math.max(0,W-e)}px 0 0)`;
-  truck.style.transform=`translate(${e}px, ${(H-th)/2}px)`;
+  truck.style.transform=`translate(${x}px, ${(H-th)/2}px)`;
   wcopy.style.opacity=e>W/2+wcopy.firstElementChild.offsetWidth/2+24?1:0;
 }
 if(!rm){ addEventListener('scroll',onW,{passive:true}); addEventListener('resize',onW); onW(); } else { truck.style.display='none'; }
