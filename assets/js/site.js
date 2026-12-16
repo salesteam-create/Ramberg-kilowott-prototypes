@@ -68,7 +68,7 @@
   const footer = `
 <footer class="footer">
   <div class="ft-hero">
-    <img class="ft-bg" src="assets/img/norway-forest-road.webp" alt="" loading="lazy">
+    <video class="ft-bg" muted loop playsinline preload="none" poster="assets/img/road-truck-poster.webp" aria-hidden="true"><source src="assets/video/road-truck.mp4" type="video/mp4"></video>
     <div class="ft-hero-c">
       <span class="ft-trust" data-en="Winner of the Environmental Prize 2025">Vinner av Miljøprisen 2025</span>
       <h2 data-en="Get service notices for your region">Få driftsmeldinger for din region</h2>
@@ -120,6 +120,10 @@
   </div>
 </footer>`;
   document.body.insertAdjacentHTML('beforeend', footer);
+  { const fv=document.querySelector('.ft-bg');
+    if(fv && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ fv.play().catch(()=>{}); } else fv.pause(); }),{rootMargin:'200px 0px'}).observe(fv);
+    } }
 
   /* Image fallback: mark the frame so a missing photo reads as intentional */
   const markImg = img => { const box = img.closest('.hero-card,.photo,.img,.im,.thumb,.proof-photo,.cta-band,.ctabox,.proc-photo') || img.parentElement; box.classList.add('noimg'); };
