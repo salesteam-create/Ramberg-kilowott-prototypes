@@ -1269,3 +1269,11 @@ body[data-page="home"] .header,body[data-page="home"] .header.is-stuck{backgroun
 @media (max-width:1000px){.kt-grid{grid-template-columns:1fr 1fr}.kt-form-wrap{grid-template-columns:1fr}}
 @media (max-width:620px){.kt-grid,.kt-row{grid-template-columns:1fr}}
 .kt-form .input,.kt-form label{color:var(--ink)}
+/* header: logo + nav grouped left, tracking and actions right */
+@media (min-width:1081px){
+  .header .wrap-wide{grid-template-columns:auto auto 1fr;gap:clamp(20px,2.6vw,48px)}
+  .header .nav{justify-self:start}
+  body[data-page="home"] .header .nav{margin-left:-12px}
+}
+@media (min-width:1201px){.track-mini{display:flex}.head-actions .track-link{display:none}}
+@media (max-width:1360px) and (min-width:1081px){.track-mini{width:170px}.track-mini:focus-within{width:220px}.header .nav a,.nav-trig{padding-left:11px;padding-right:11px}}
