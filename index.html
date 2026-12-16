@@ -450,12 +450,14 @@ check();
   function draw(force){
     const i=want(); if(i===last&&!force) return; const im=nearest(i); if(!im) return; last=i;
     const W=cv.width, H=cv.height, narrow=W/H<1.1; ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
-    if(narrow){ /* phone: fit Norway and Svalbard to the width, in the space above the text */
-      const s=W*3.2/1600, iw=1600*s, ih=900*s, room=H-panel.offsetHeight-40;
-      const oy=Math.max(room*.5,H*.2)-.5*ih, b=oy+ih;
-      ctx.fillStyle='#030c1a'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,W*.5-FX*iw,oy,iw,ih);
-      const g0=b-ih*.34, g1=b-ih*.1, g=ctx.createLinearGradient(0,g0,0,g1); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.65,'rgba(0,0,0,.85)'); g.addColorStop(1,'#000'); ctx.fillStyle=g; ctx.fillRect(0,g0,W,g1-g0); ctx.fillStyle='#000'; ctx.fillRect(0,g1-1,W,H-g1+1);
-      fade(W,H); pins(W*.5-FX*iw,oy,s); return; }
+    if(narrow){ /* phone: fit Norway + Svalbard (final-frame box x 675-1065, y 265-630) into the space above the text */
+      const d=cv.width/Math.max(1,pin.clientWidth), top=16*d, room=Math.max(H*.3,H-panel.offsetHeight*d-28*d-top);
+      const bx0=675,bx1=1065,by0=265,by1=630, s=Math.min(W*.92/(bx1-bx0),room*.94/(by1-by0)), iw=1600*s, ih=900*s;
+      const ox=W*.5-(bx0+bx1)/2*s, oy=top+room*.5-(by0+by1)/2*s, cut=top+room;
+      ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H); ctx.drawImage(im,ox,oy,iw,ih);
+      const g0=cut-room*.18, g1=cut+H*.04, g=ctx.createLinearGradient(0,g0,0,g1); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.6,'rgba(0,0,0,.85)'); g.addColorStop(1,'#000'); ctx.fillStyle=g; ctx.fillRect(0,g0,W,g1-g0); ctx.fillStyle='#000'; ctx.fillRect(0,g1-1,W,H-g1+1);
+      const tg=ctx.createLinearGradient(0,0,0,top+room*.12); tg.addColorStop(0,'#000'); tg.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=tg; ctx.fillRect(0,0,W,top+room*.12);
+      pins(ox,oy,s); return; }
     const s=Math.max(W/1434,H/900), iw=1600*s, ih=900*s;   /* map edge to edge (map art spans x 83-1516 of 1600) */
     ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
     fade(W,H);
